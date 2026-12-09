@@ -1,0 +1,19 @@
+<%- include('../partials/page-top') %>
+<p class="lead" style="font-size:1.15rem"><%= site.name %> (<%= site.domain %>) is an online beauty marketplace operated by <strong><%= site.legalName %></strong>, offering serums, skincare and color cosmetics to customers across the United States.</p>
+<h2>What we stand for</h2>
+<ul>
+  <li><strong>Authentic products only.</strong> Every item is new, sealed and sourced directly from the brand or an authorized distributor. Every seller is vetted before listing.</li>
+  <li><strong>Ingredient transparency.</strong> Each product page shows the full INCI ingredient list, directions and warnings — exactly as on the package.</li>
+  <li><strong>Honest claims.</strong> We describe how products help skin <em>look</em> and <em>feel</em>. We don't make medical claims, and we don't publish paid or fake reviews.</li>
+  <li><strong>Customer-first service.</strong> Fast shipping in <%= site.handlingTime %>, real tracking on every order, and <%= site.returnDays %>-day returns.</li>
+</ul>
+<h2>Our business</h2>
+<table>
+  <tr><th>Legal name</th><td><%= site.legalName %></td></tr>
+  <tr><th>Website</th><td><%= site.domain %></td></tr>
+  <tr><th>Business address</th><td><%= site.address %></td></tr>
+  <tr><th>Customer service</th><td><%= site.phone %> · <%= site.email %></td></tr>
+  <tr><th>Hours</th><td><%= site.hours %></td></tr>
+</table>
+<p><a class="btn btn-primary" href="/shop">Shop the collection</a> <a class="btn btn-outline" href="/contact">Contact us</a></p>
+<%- include('../partials/page-bottom') %>

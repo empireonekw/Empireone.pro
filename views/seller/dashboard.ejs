@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+<div class="container dash">
+  <%- include('../partials/dash-nav', { area: 'seller' }) %>
+  <section>
+    <div class="row"><h1 style="margin:0">Seller dashboard</h1><span class="spacer"></span><a class="btn btn-primary btn-sm" href="/seller/products/new">+ Add product</a></div>
+    <p class="muted">Lifetime performance for your listings. Platform commission: <%= site.commissionPercent %>%.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Gross sales</div><div class="v"><%= money(stats.gross) %></div><div class="s"><%= stats.units %> units · <%= stats.orders %> orders</div></div>
+      <div class="kpi"><div class="l">Your earnings</div><div class="v"><%= money(stats.net) %></div><div class="s">after <%= money(stats.commission) %> commission</div></div>
+      <div class="kpi"><div class="l">To ship</div><div class="v"><%= stats.open %></div><div class="s"><a href="/seller/orders">Fulfil orders →</a></div></div>
+      <div class="kpi"><div class="l">Products</div><div class="v"><%= stats.products %></div><div class="s"><%= stats.pending %> pending review</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Recent orders</h3>
+        <% if (!recent.length) { %><p class="muted small">No orders yet.</p><% } %>
+        <% recent.forEach(function (o) { const mine = o.items.filter(function (i) { return String(i.seller) === sellerId; }); %>
+          <div class="row small" style="padding:8px 0;border-bottom:1px solid var(--border)">
+            <strong><%= o.orderNumber %></strong><span class="muted"><%= fmtDate(o.createdAt) %></span><span class="spacer"></span>
+            <span><%= money(mine.reduce(function (a, i) { return a + i.priceCents * i.qty; }, 0)) %></span><span class="pill <%= o.status %>"><%= o.status %></span>
+          </div>
+        <% }) %>
+      </div>
+      <div class="card">
+        <h3>Low stock</h3>
+        <% if (!lowStock.length) { %><p class="muted small">All active products have healthy stock.</p><% } %>
+        <% lowStock.forEach(function (p) { %>
+          <div class="row small" style="padding:8px 0;border-bottom:1px solid var(--border)"><span><%= p.title %></span><span class="spacer"></span><span class="stock-low"><%= p.stock %> left</span></div>
+        <% }) %>
+        <div class="alert alert-info small" style="margin-top:16px">Walmart Marketplace tip: list every product with its GS1 UPC/GTIN, keep stock accurate, and upload tracking within your handling time (<%= site.handlingTime %>).</div>
+      </div>
+    </div>
+  </section>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,21 @@
+<%- include('../partials/page-top') %>
+<p>This Seller Agreement applies to approved sellers who list products on <%= site.domain %>, operated by <%= site.legalName %>.</p>
+<h2>1. Approval</h2>
+<p>Seller accounts and every product listing are reviewed by our team. We may approve, reject or remove any seller or listing at our discretion, including for policy violations, poor performance or customer complaints.</p>
+<h2>2. Product standards</h2>
+<p>All listings must meet our <a href="/product-safety">Product Safety & Ingredient Standards</a>: authentic, compliant labeling, full INCI list, valid GTIN, no drug claims.</p>
+<h2>3. Fees & payouts</h2>
+<p><%= site.name %> processes all payments through Stripe and retains a <strong><%= site.commissionPercent %>% commission</strong> on the item price of each sale. The remaining balance, less any refunds or chargebacks attributable to your items, is paid out to you on a regular schedule.</p>
+<h2>4. Fulfillment</h2>
+<ul>
+  <li>Ship within <%= site.handlingTime %> and upload a valid carrier tracking number for every shipment.</li>
+  <li>Maintain accurate inventory; cancellations due to stock-outs count against your performance.</li>
+  <li>Honor our <a href="/return-policy">Return Policy</a> for all orders of your items.</li>
+</ul>
+<h2>5. Performance standards</h2>
+<p>We expect an on-time shipment rate above 99%, valid tracking above 99%, cancellation rate below 2%, and responses to customer issues within 1 business day.</p>
+<h2>6. Prohibited conduct</h2>
+<p>No counterfeit goods, review manipulation (incentivized, fake or self-reviews), price gouging, off-platform transactions with customers, or misuse of customer data.</p>
+<h2>7. Termination</h2>
+<p>Either party may terminate this agreement at any time. Outstanding orders must still be fulfilled and owed balances settled.</p>
+<%- include('../partials/page-bottom') %>

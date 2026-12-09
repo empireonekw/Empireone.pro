@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+<div class="container dash">
+  <%- include('../partials/dash-nav', { area: user.role === 'admin' && path.startsWith('/seller') ? 'seller' : 'seller' }) %>
+  <section>
+    <div class="row"><h1 style="margin:0"><%= user.role === 'admin' ? 'All products' : 'My products' %></h1><span class="spacer"></span><a class="btn btn-primary btn-sm" href="/seller/products/new">+ Add product</a></div>
+    <p class="muted">New and edited listings from sellers are reviewed by our team before going live.</p>
+    <% if (!products.length) { %><div class="card center"><p>No products yet.</p><a class="btn btn-primary" href="/seller/products/new">Add your first product</a></div><% } else { %>
+    <div class="table-wrap"><table class="t">
+      <thead><tr><th></th><th>Product</th><th>Price</th><th>Stock</th><th>GTIN</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      <% products.forEach(function (p) { %>
+        <tr>
+          <td><img src="<%= p.image %>" alt=""></td>
+          <td><a href="/product/<%= p.slug %>"><strong><%= p.title %></strong></a><div class="small muted"><%= p.brand %> · SKU <%= p.sku %><% if (user.role === 'admin' && p.seller) { %> · <%= p.seller.seller && p.seller.seller.storeName || p.seller.name %><% } %></div>
+            <% if (p.status === 'rejected' && p.rejectionReason) { %><div class="small" style="color:var(--danger)">Rejected: <%= p.rejectionReason %></div><% } %></td>
+          <td><%= money(p.priceCents) %></td>
+          <td>
+            <form class="inline-form" action="/seller/products/<%= p._id %>/stock" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="number" name="stock" value="<%= p.stock %>" min="0" style="width:70px" aria-label="Stock"><button class="btn btn-outline btn-sm">Set</button></form>
+          </td>
+          <td><%= p.gtin ? p.gtin : '' %><% if (!p.gtin) { %><span class="pill pending" title="Walmart requires a GS1 GTIN">missing</span><% } %></td>
+          <td><span class="pill <%= p.status %>"><%= p.status %></span></td>
+          <td class="row" style="flex-wrap:nowrap">
+            <a class="btn btn-outline btn-sm" href="/seller/products/<%= p._id %>/edit">Edit</a>
+            <form action="/seller/products/<%= p._id %>/delete" method="post" data-confirm="Delete this product permanently?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-ghost btn-sm">Delete</button></form>
+          </td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table></div>
+    <% } %>
+  </section>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+<%
+  const qs = function (over) {
+    const o = Object.assign({}, filters, { page: '' }, over);
+    return '/shop?' + Object.keys(o).filter(function (k) { return o[k]; }).map(function (k) { return k + '=' + encodeURIComponent(o[k]); }).join('&');
+  };
+%>
+<div class="container shop-layout">
+  <aside class="filters" aria-label="Filters">
+    <h3>Category</h3>
+    <a class="f <%= !filters.category ? 'active' : '' %>" href="<%= qs({ category: '' }) %>">All products</a>
+    <% site.categories.forEach(function (c) { %><a class="f <%= filters.category === c ? 'active' : '' %>" href="<%= qs({ category: c }) %>"><%= c %></a><% }) %>
+    <h3>Skin type</h3>
+    <a class="f <%= !filters.skin ? 'active' : '' %>" href="<%= qs({ skin: '' }) %>">Any</a>
+    <% site.skinTypes.forEach(function (s) { %><a class="f <%= filters.skin === s ? 'active' : '' %>" href="<%= qs({ skin: s }) %>"><%= s %></a><% }) %>
+    <h3>Price</h3>
+    <form action="/shop" method="get" class="row" style="gap:6px">
+      <% ['q', 'category', 'skin', 'sort'].forEach(function (k) { if (filters[k]) { %><input type="hidden" name="<%= k %>" value="<%= filters[k] %>"><% } }) %>
+      <input type="number" name="min" min="0" placeholder="$ min" value="<%= filters.min %>" style="width:80px" aria-label="Minimum price">
+      <input type="number" name="max" min="0" placeholder="$ max" value="<%= filters.max %>" style="width:80px" aria-label="Maximum price">
+      <button class="btn btn-outline btn-sm">Go</button>
+    </form>
+  </aside>
+  <section>
+    <div class="toolbar">
+      <div>
+        <h1 style="margin:0;font-size:1.8rem"><%= filters.q ? 'Results for “' + filters.q + '”' : (filters.category || 'Shop all') %></h1>
+        <span class="muted small"><%= total %> product<%= total === 1 ? '' : 's' %></span>
+      </div>
+      <form action="/shop" method="get">
+        <% ['q', 'category', 'skin', 'min', 'max'].forEach(function (k) { if (filters[k]) { %><input type="hidden" name="<%= k %>" value="<%= filters[k] %>"><% } }) %>
+        <label class="sr-only" for="sort">Sort by</label>
+        <select id="sort" name="sort" data-autosubmit>
+          <% [['featured', 'Featured'], ['bestselling', 'Best selling'], ['newest', 'Newest'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['rating', 'Top rated']].forEach(function (o) { %>
+            <option value="<%= o[0] %>" <%= filters.sort === o[0] ? 'selected' : '' %>><%= o[1] %></option>
+          <% }) %>
+        </select>
+      </form>
+    </div>
+    <% if (!products.length) { %>
+      <div class="card center"><h3>No products found</h3><p class="muted">Try a different search or clear your filters.</p><a class="btn btn-primary" href="/shop">Clear filters</a></div>
+    <% } else { %>
+      <div class="products"><% products.forEach(function (p) { %><%- include('../partials/card', { p }) %><% }) %></div>
+    <% } %>
+    <% if (pages > 1) { %>
+      <nav class="pager" aria-label="Pagination">
+        <% for (let i = 1; i <= pages; i++) { %>
+          <% if (i === page) { %><span class="cur" aria-current="page"><%= i %></span><% } else { %><a href="<%= qs({ page: i }) %>"><%= i %></a><% } %>
+        <% } %>
+      </nav>
+    <% } %>
+  </section>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,44 @@
+<%- include('../partials/header') %>
+<div class="container" style="padding:32px 0 64px">
+  <div class="row"><h1 style="margin:0">Hi, <%= user.name.split(' ')[0] %></h1><span class="pill <%= user.role %>"><%= user.role %></span><span class="spacer"></span>
+    <form action="/logout" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-outline btn-sm">Sign out</button></form></div>
+
+  <% if (user.role === 'buyer') { %>
+    <% if (user.seller && user.seller.status === 'pending') { %><div class="alert alert-info">Your seller application for <strong><%= user.seller.storeName %></strong> is under review.</div>
+    <% } else if (user.seller && user.seller.status === 'rejected') { %><div class="alert alert-warn">Your seller application was not approved. Contact <a href="mailto:<%= site.email %>"><%= site.email %></a> for details.</div>
+    <% } else { %><div class="alert alert-info">Own a beauty brand? <a href="/account/sell"><strong>Apply to sell on <%= site.name %> →</strong></a></div><% } %>
+  <% } %>
+
+  <h2 style="margin-top:28px">Your orders</h2>
+  <% if (!orders.length) { %>
+    <div class="card"><p class="muted" style="margin:0">No orders yet. <a href="/shop">Start shopping</a>.</p></div>
+  <% } else { %>
+    <div class="table-wrap"><table class="t">
+      <thead><tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      <% orders.forEach(function (o) { %>
+        <tr><td><strong><%= o.orderNumber %></strong></td><td><%= fmtDate(o.createdAt) %></td><td><%= o.items.reduce(function (a, i) { return a + i.qty; }, 0) %></td><td><%= money(o.totalCents) %></td><td><span class="pill <%= o.status %>"><%= o.status %></span></td><td><a href="/account/orders/<%= o.orderNumber %>">View</a></td></tr>
+      <% }) %>
+      </tbody>
+    </table></div>
+  <% } %>
+
+  <div class="grid-2" style="margin-top:32px">
+    <form class="card" id="profile" action="/account/profile" method="post">
+      <h3>Profile</h3>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" value="<%= user.name %>" required></div>
+      <div class="field"><label>Email</label><input type="email" value="<%= user.email %>" disabled></div>
+      <div class="field"><label class="check"><input type="checkbox" name="marketing" <%= user.marketingOptIn ? 'checked' : '' %>> <span>Receive marketing emails</span></label></div>
+      <button class="btn btn-primary">Save</button>
+    </form>
+    <form class="card" id="security" action="/account/password" method="post">
+      <h3>Change password</h3>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="field"><label for="cp">Current password</label><input id="cp" name="currentPassword" type="password" autocomplete="current-password" required></div>
+      <div class="field"><label for="np">New password</label><input id="np" name="newPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+      <button class="btn btn-primary">Update password</button>
+    </form>
+  </div>
+</div>
+<%- include('../partials/footer') %>

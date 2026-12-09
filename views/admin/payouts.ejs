@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+<div class="container dash">
+  <%- include('../partials/dash-nav', { area: 'admin' }) %>
+  <section>
+    <h1>Seller payouts</h1>
+    <p class="muted">Gross sales from paid orders per seller, minus the <%= site.commissionPercent %>% platform commission. Pay sellers from your Stripe balance (or connect Stripe Connect for automatic split payouts).</p>
+    <div class="table-wrap"><table class="t">
+      <thead><tr><th>Seller</th><th>Units</th><th>Gross</th><th>Commission</th><th>Owed to seller</th></tr></thead>
+      <tbody>
+      <% if (!rows.length) { %><tr><td colspan="5" class="muted">No paid sales yet.</td></tr><% } %>
+      <% rows.forEach(function (r) { %>
+        <tr><td><strong><%= r.name %></strong><div class="small muted"><%= r.email %></div></td><td><%= r.units %></td><td><%= money(r.gross) %></td><td><%= money(r.commission) %></td><td><strong><%= money(r.net) %></strong></td></tr>
+      <% }) %>
+      </tbody>
+    </table></div>
+  </section>
+</div>
+<%- include('../partials/footer') %>

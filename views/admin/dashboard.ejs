@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+<div class="container dash">
+  <%- include('../partials/dash-nav', { area: 'admin' }) %>
+  <section>
+    <h1>Dashboard</h1>
+    <% if (s.pendingSellers || s.pendingProducts || s.openMessages) { %>
+      <div class="alert alert-warn">Needs attention:
+        <% if (s.pendingSellers) { %> <a href="/admin/users?seller=pending"><strong><%= s.pendingSellers %></strong> seller application(s)</a> ·<% } %>
+        <% if (s.pendingProducts) { %> <a href="/admin/products?status=pending"><strong><%= s.pendingProducts %></strong> product(s) to review</a> ·<% } %>
+        <% if (s.openMessages) { %> <a href="/admin/messages"><strong><%= s.openMessages %></strong> open message(s)</a><% } %>
+      </div>
+    <% } %>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Revenue (all time)</div><div class="v"><%= money(s.revenue) %></div><div class="s"><%= s.paidOrders %> paid orders</div></div>
+      <div class="kpi"><div class="l">Revenue (30 days)</div><div class="v"><%= money(s.revenue30) %></div><div class="s"><%= s.orders30 %> orders</div></div>
+      <div class="kpi"><div class="l">Platform commission</div><div class="v"><%= money(Math.round(s.revenue * site.commissionPercent / 100)) %></div><div class="s">est. at <%= site.commissionPercent %>%</div></div>
+      <div class="kpi"><div class="l">Customers</div><div class="v"><%= s.users %></div><div class="s"><%= s.sellers %> active sellers</div></div>
+    </div>
+    <div class="card" style="margin-bottom:20px">
+      <h3>Revenue — last 14 days</h3>
+      <% const max = Math.max.apply(null, days.map(function (d) { return d.t; }).concat([1])); %>
+      <div class="chart" role="img" aria-label="Daily revenue bar chart">
+        <% days.forEach(function (d) { %><div class="bar" style="height:<%= Math.max(1, d.t / max * 100) %>%" data-tip="<%= d.d.slice(5) %>: <%= money(d.t) %>"></div><% }) %>
+      </div>
+      <div class="chart-x"><% days.forEach(function (d, i) { %><span><%= i % 2 === 0 ? d.d.slice(5) : '' %></span><% }) %></div>
+    </div>
+    <div class="card">
+      <div class="row"><h3 style="margin:0">Recent orders</h3><span class="spacer"></span><a href="/admin/orders" class="small">All orders →</a></div>
+      <div class="table-wrap" style="margin-top:12px"><table class="t">
+        <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody>
+          <% if (!recent.length) { %><tr><td colspan="5" class="muted">No orders yet. Place a test order with Stripe test card 4242 4242 4242 4242.</td></tr><% } %>
+          <% recent.forEach(function (o) { %>
+            <tr><td><a href="/admin/orders/<%= o._id %>"><%= o.orderNumber %></a></td><td><%= o.user ? o.user.name : o.email %></td><td><%= fmtDate(o.createdAt) %></td><td><%= money(o.totalCents) %></td><td><span class="pill <%= o.status %>"><%= o.status %></span></td></tr>
+          <% }) %>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,91 @@
+<%- include('../partials/header') %>
+<section class="hero-carousel" aria-label="Promotions">
+  <div class="container car-wrap">
+    <button class="car-btn prev" type="button" aria-label="Previous slide" data-car="-1">‹</button>
+    <div class="slides" id="slides">
+      <a class="slide promo" href="/shop?sort=bestselling">
+        <div class="txt">
+          <span class="tag-chip"><%= site.name %></span>
+          <h2>Skincare<br>Empire</h2>
+          <p style="margin-inline:auto">Serums, creams & color — with full ingredient lists on every product.</p>
+          <span class="btn">Shop best sellers</span>
+        </div>
+      </a>
+      <% banners.forEach(function (b) { %>
+        <a class="slide" href="<%= b.href %>">
+          <img src="<%= b.img %>" alt="" loading="eager">
+          <div class="txt">
+            <span class="tag-chip"><%= b.eyebrow %></span>
+            <h2><%= b.title %></h2>
+            <p><%= b.text %></p>
+            <span class="btn"><%= b.cta %> →</span>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+    <button class="car-btn next" type="button" aria-label="Next slide" data-car="1">›</button>
+  </div>
+</section>
+
+<section class="section" style="padding-bottom:24px">
+  <div class="container">
+    <div class="section-head"><div><div class="eyebrow">Shop by category</div><h2>Find your ritual</h2></div><a href="/shop">View all →</a></div>
+    <div class="cat-grid">
+      <% cats.forEach(function (c) { %>
+        <a class="cat-tile" href="/shop?category=<%= encodeURIComponent(c.name) %>"><img src="<%= c.img %>" alt="" loading="lazy"><%= c.name %></a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<% if (featured.length) { %>
+<section class="section" style="padding-top:24px">
+  <div class="container">
+    <div class="section-head"><div><div class="eyebrow">Editor's picks</div><h2>Featured products</h2></div><a href="/shop">View all →</a></div>
+    <div class="products"><% featured.forEach(function (p) { %><%- include('../partials/card', { p }) %><% }) %></div>
+  </div>
+</section>
+<% } %>
+
+<section class="section" style="background:var(--bg-2)">
+  <div class="container trust">
+    <div class="item"><div class="ico">🚚</div><div><h3>Fast US shipping</h3><p>Ships in <%= site.handlingTime %>. Free over <%= money(site.freeShippingThresholdCents) %>.</p></div></div>
+    <div class="item"><div class="ico">↩</div><div><h3><%= site.returnDays %>-day returns</h3><p>Unopened items, full refund to your original payment.</p></div></div>
+    <div class="item"><div class="ico">🔒</div><div><h3>Secure checkout</h3><p>PCI-DSS compliant payments powered by Stripe.</p></div></div>
+    <div class="item"><div class="ico">🧪</div><div><h3>Ingredient transparency</h3><p>Full INCI list, usage and warnings on every product.</p></div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><div class="eyebrow">Loved by customers</div><h2>Best sellers</h2></div><a href="/shop?sort=bestselling">See more →</a></div>
+    <div class="products"><% bestsellers.forEach(function (p) { %><%- include('../partials/card', { p }) %><% }) %></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head"><div><div class="eyebrow">Just landed</div><h2>New arrivals</h2></div><a href="/shop?sort=newest">See more →</a></div>
+    <div class="products"><% newest.forEach(function (p) { %><%- include('../partials/card', { p }) %><% }) %></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="newsletter">
+      <div><h2 style="margin:0 0 6px;color:#fff">Are you a beauty brand?</h2><p>Reach new customers on <%= site.name %>. Apply to sell — our team reviews every brand for quality and compliance.</p></div>
+      <div class="row" style="justify-content:flex-end"><a class="btn btn-gold" href="/account/sell">Apply to sell</a><a class="btn btn-outline" href="/seller-agreement">Seller agreement</a></div>
+    </div>
+  </div>
+</section>
+<script>
+  (function () {
+    var s = document.getElementById('slides'); if (!s) return;
+    function go(d) { var w = s.querySelector('.slide').offsetWidth + 16; var end = s.scrollLeft + s.clientWidth >= s.scrollWidth - 4;
+      s.scrollTo({ left: d > 0 && end ? 0 : s.scrollLeft + d * w }); }
+    document.querySelectorAll('[data-car]').forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.car); }); });
+    var t = setInterval(function () { go(1); }, 5000);
+    s.addEventListener('pointerenter', function () { clearInterval(t); });
+  })();
+</script>
+<%- include('../partials/footer') %>

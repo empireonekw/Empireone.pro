@@ -1,0 +1,109 @@
+<%- include('../partials/header') %>
+<%
+  const p = product;
+  const imgAbs = function (u) { return /^https?:/.test(u) ? u : site.url + u; };
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'Product', name: p.title, brand: { '@type': 'Brand', name: p.brand },
+    sku: p.sku, image: (p.images.length ? p.images : [p.image]).map(imgAbs), description: p.shortDescription, category: p.category,
+    offers: { '@type': 'Offer', priceCurrency: 'USD', price: (p.priceCents / 100).toFixed(2), url: site.url + '/product/' + p.slug,
+      availability: p.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', itemCondition: 'https://schema.org/NewCondition',
+      seller: { '@type': 'Organization', name: site.name } }
+  };
+  if (p.gtin) ld.gtin = p.gtin;
+  if (p.reviewCount) ld.aggregateRating = { '@type': 'AggregateRating', ratingValue: p.rating, reviewCount: p.reviewCount };
+%>
+<script type="application/ld+json"><%- JSON.stringify(ld).replace(/</g, '\\u003c') %></script>
+<div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/shop?category=<%= encodeURIComponent(p.category) %>"><%= p.category %></a> / <span><%= p.title %></span></nav>
+  <% if (isPreview) { %><div class="alert alert-warn">Preview — this product is <strong><%= p.status %></strong> and not visible to shoppers.<%= p.rejectionReason ? ' Reason: ' + p.rejectionReason : '' %></div><% } %>
+  <div class="pdp">
+    <div class="gallery">
+      <div class="main"><img src="<%= p.image %>" alt="<%= p.brand %> <%= p.title %>" width="800" height="800"></div>
+      <% if (p.images.length > 1) { %>
+        <div class="thumbs"><% p.images.forEach(function (src, i) { %><button type="button" class="<%= i === 0 ? 'on' : '' %>" data-src="<%= src %>" aria-label="Image <%= i + 1 %>"><img src="<%= src %>" alt=""></button><% }) %></div>
+      <% } %>
+    </div>
+    <div>
+      <div class="brand"><%= p.brand %></div>
+      <h1 style="margin-top:6px"><%= p.title %></h1>
+      <% if (p.reviewCount) { %><a href="#reviews" class="small"><span class="stars"><%= '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5 - Math.round(p.rating)) %></span> <%= p.rating %> · <%= p.reviewCount %> review<%= p.reviewCount === 1 ? '' : 's' %></a><% } %>
+      <div class="price-lg"><%= money(p.priceCents) %><% if (p.compareAtCents && p.compareAtCents > p.priceCents) { %><s><%= money(p.compareAtCents) %></s><% } %></div>
+      <p style="color:var(--text-2)"><%= p.shortDescription %></p>
+      <% if (p.keyBenefits && p.keyBenefits.length) { %><ul class="benefits"><% p.keyBenefits.forEach(function (b) { %><li><%= b %></li><% }) %></ul><% } %>
+
+      <p class="small">
+        <% if (p.stock < 1) { %><span class="stock-out">Out of stock</span>
+        <% } else if (p.stock <= 5) { %><span class="stock-low">Only <%= p.stock %> left</span>
+        <% } else { %><span class="stock-ok">In stock</span> — ships in <%= site.handlingTime %><% } %>
+        <% if (p.size) { %> · <span class="muted"><%= p.size %></span><% } %>
+      </p>
+
+      <% if (p.stock > 0 && !isPreview) { %>
+      <form action="/cart/add" method="post" class="row" style="margin:18px 0">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="productId" value="<%= p._id %>">
+        <div class="qty"><button type="button" data-step="-1" aria-label="Decrease quantity">−</button><input name="qty" type="number" value="1" min="1" max="<%= Math.min(10, p.stock) %>" aria-label="Quantity"><button type="button" data-step="1" aria-label="Increase quantity">+</button></div>
+        <button class="btn btn-primary" type="submit" style="flex:1">Add to cart</button>
+        <button class="btn btn-gold" type="submit" name="buyNow" value="1">Buy now</button>
+      </form>
+      <% } %>
+
+      <div class="perks">
+        <div>🚚 Free shipping over <%= money(site.freeShippingThresholdCents) %></div>
+        <div>↩ <%= site.returnDays %>-day returns</div>
+        <div>🔒 Secure Stripe checkout</div>
+        <div>🏷 Sold by <%= p.seller && p.seller.seller && p.seller.seller.storeName ? p.seller.seller.storeName : site.name %></div>
+      </div>
+
+      <div style="margin-top:24px">
+        <details class="acc" open><summary>Description</summary><div><%= p.description || p.shortDescription %></div></details>
+        <details class="acc"><summary>Ingredients (INCI)</summary><div><%= p.ingredients %></div></details>
+        <details class="acc"><summary>How to use</summary><div><%= p.howToUse || 'See packaging for directions.' %></div></details>
+        <details class="acc"><summary>Warnings & safety</summary><div><%= p.warnings || 'For external use only. Discontinue use if irritation occurs. Keep out of reach of children.' %></div></details>
+        <details class="acc"><summary>Specifications</summary><div style="white-space:normal">
+          <table class="specs">
+            <tr><th>Brand</th><td><%= p.brand %></td></tr>
+            <tr><th>Category</th><td><%= p.category %></td></tr>
+            <tr><th>Size</th><td><%= p.size || '—' %></td></tr>
+            <tr><th>Skin type</th><td><%= (p.skinTypes || []).join(', ') || 'All' %></td></tr>
+            <tr><th>SKU</th><td><%= p.sku %></td></tr>
+            <% if (p.gtin) { %><tr><th>UPC / GTIN</th><td><%= p.gtin %></td></tr><% } %>
+            <tr><th>Country of origin</th><td><%= p.countryOfOrigin %></td></tr>
+          </table>
+        </div></details>
+      </div>
+      <p class="small muted" style="margin-top:14px">Cosmetic product. Statements describe appearance only and are not intended to diagnose, treat, cure or prevent any disease.</p>
+    </div>
+  </div>
+
+  <section id="reviews" class="section" style="padding-top:0">
+    <div class="section-head"><div><h2>Customer reviews</h2><p class="small">Only verified purchasers can leave a review. We never pay for or filter reviews by rating.</p></div></div>
+    <% if (canReview) { %>
+      <form class="card" action="/product/<%= p.slug %>/review" method="post" style="margin-bottom:20px">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="grid-2">
+          <div class="field"><label for="rating">Rating</label><select id="rating" name="rating" required><% [5,4,3,2,1].forEach(function (n) { %><option value="<%= n %>"><%= '★'.repeat(n) %> (<%= n %>)</option><% }) %></select></div>
+          <div class="field"><label for="rtitle">Title</label><input id="rtitle" name="title" type="text" maxlength="120" required></div>
+        </div>
+        <div class="field"><label for="rbody">Your review</label><textarea id="rbody" name="body" maxlength="2000" required></textarea></div>
+        <button class="btn btn-primary">Post review</button>
+      </form>
+    <% } %>
+    <% if (!reviews.length) { %><p class="muted">No reviews yet.</p><% } %>
+    <% reviews.forEach(function (r) { %>
+      <div class="review">
+        <div class="row"><span class="stars"><%= '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) %></span><strong><%= r.title %></strong></div>
+        <div class="small muted"><%= r.authorName %> · <%= fmtDate(r.createdAt) %> <% if (r.verifiedPurchase) { %>· <span class="verified">✓ Verified purchase</span><% } %></div>
+        <p style="margin-top:6px"><%= r.body %></p>
+      </div>
+    <% }) %>
+  </section>
+
+  <% if (related.length) { %>
+  <section class="section" style="padding-top:0">
+    <h2>You may also like</h2>
+    <div class="products"><% related.forEach(function (r) { %><%- include('../partials/card', { p: r }) %><% }) %></div>
+  </section>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>

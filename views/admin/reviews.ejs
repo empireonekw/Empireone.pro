@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+<div class="container dash">
+  <%- include('../partials/dash-nav', { area: 'admin' }) %>
+  <section>
+    <h1>Reviews</h1>
+    <p class="muted">Only verified purchasers can post. Hide reviews only for policy violations (profanity, personal data, off-topic) — never because of a low rating.</p>
+    <div class="table-wrap"><table class="t">
+      <thead><tr><th>Product</th><th>Rating</th><th>Review</th><th>Author</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      <% if (!reviews.length) { %><tr><td colspan="6" class="muted">No reviews yet.</td></tr><% } %>
+      <% reviews.forEach(function (r) { %>
+        <tr><td class="small"><% if (r.product) { %><a href="/product/<%= r.product.slug %>"><%= r.product.title %></a><% } %></td><td class="stars"><%= '★'.repeat(r.rating) %></td><td><strong><%= r.title %></strong><div class="small muted"><%= r.body %></div></td><td class="small"><%= r.authorName %><br><%= fmtDate(r.createdAt) %></td><td><span class="pill <%= r.status %>"><%= r.status %></span></td>
+          <td><form action="/admin/reviews/<%= r._id %>/toggle" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-outline btn-sm"><%= r.status === 'visible' ? 'Hide' : 'Show' %></button></form></td></tr>
+      <% }) %>
+      </tbody>
+    </table></div>
+  </section>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<div class="container auth-wrap">
+  <div class="card auth-card">
+    <h1 style="font-size:1.8rem">Create your account</h1>
+    <p class="muted">Shop faster, track orders, and <a href="/account/sell">apply to sell</a> once you're signed in.</p>
+    <% if (error) { %><div class="alert alert-error" role="alert"><%= error %></div><% } %>
+    <form action="/register" method="post" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="next" value="<%= next || (form.seller ? '/account/sell' : '') %>">
+      <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required value="<%= form.name || '' %>"></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required value="<%= form.email || '' %>"></div>
+      <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required><div class="hint">At least 8 characters, including a letter and a number.</div></div>
+      <div class="field"><label class="check"><input type="checkbox" name="terms" required> <span>I agree to the <a href="/terms" target="_blank">Terms of Service</a> and <a href="/privacy-policy" target="_blank">Privacy Policy</a>.</span></label></div>
+      <div class="field"><label class="check"><input type="checkbox" name="marketing" <%= form.marketing ? 'checked' : '' %>> <span>Email me offers and new arrivals (optional — unsubscribe anytime).</span></label></div>
+      <button class="btn btn-primary btn-block" type="submit">Create account</button>
+    </form>
+    <hr>
+    <p class="center small">Already have an account? <a href="/login">Sign in</a></p>
+  </div>
+</div>
+<%- include('../partials/footer') %>

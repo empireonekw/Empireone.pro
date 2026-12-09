@@ -1,0 +1,19 @@
+<%- include('../partials/page-top') %>
+<p>We ship to all 50 US states, including APO/FPO/DPO addresses. We do not currently ship internationally.</p>
+<h2>Processing (handling) time</h2>
+<p>Orders are processed and shipped within <strong><%= site.handlingTime %></strong> (Monday–Friday, excluding US federal holidays). Orders placed after 2:00 PM ET ship the next business day.</p>
+<h2>Shipping methods & rates</h2>
+<table>
+  <tr><th>Method</th><th>Transit time</th><th>Cost</th></tr>
+  <tr><td>Standard (USPS / UPS / FedEx)</td><td><%= site.transitTime %></td><td><%= money(site.flatShippingCents) %> — <strong>FREE</strong> on orders of <%= money(site.freeShippingThresholdCents) %>+</td></tr>
+</table>
+<p>Estimated delivery = processing time + transit time. Delivery to Alaska, Hawaii, US territories and military addresses may take 2–5 additional business days.</p>
+<h2>Order tracking</h2>
+<p>Every order ships with a tracking number. Once your order ships, tracking appears in <a href="/account">your account</a> under the order details.</p>
+<h2>Lost, delayed or damaged packages</h2>
+<p>If your tracking hasn't updated in 5 business days, or your package arrives damaged, <a href="/contact">contact us</a> within 7 days of the expected delivery date. We will send a replacement or issue a full refund at no extra cost.</p>
+<h2>Address accuracy</h2>
+<p>Please double-check your shipping address at checkout. If you need to change it, contact us before your order ships.</p>
+<h2>Hazmat & restrictions</h2>
+<p>Some aerosol or alcohol-based products may ship by ground only and may be restricted to certain addresses in accordance with DOT regulations.</p>
+<%- include('../partials/page-bottom') %>

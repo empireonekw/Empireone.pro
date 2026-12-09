@@ -1,0 +1,19 @@
+<article class="p-card">
+  <% if (p.compareAtCents && p.compareAtCents > p.priceCents) { %><span class="tag sale">-<%= Math.round(100 - p.priceCents / p.compareAtCents * 100) %>%</span><% } else if (p.featured) { %><span class="tag">Bestseller</span><% } %>
+  <div class="img"><img src="<%= p.image %>" alt="<%= p.brand %> <%= p.title %>" loading="lazy" width="400" height="400"></div>
+  <div class="body">
+    <span class="brand"><%= p.brand %></span>
+    <a class="title" href="/product/<%= p.slug %>"><%= p.title %></a>
+    <% if (p.reviewCount) { %><span class="small"><span class="stars" aria-label="<%= p.rating %> out of 5"><%= '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5 - Math.round(p.rating)) %></span> <span class="muted">(<%= p.reviewCount %>)</span></span><% } %>
+    <div class="meta">
+      <span class="price"><%= money(p.priceCents) %><% if (p.compareAtCents && p.compareAtCents > p.priceCents) { %><s><%= money(p.compareAtCents) %></s><% } %></span>
+      <% if (p.stock < 1) { %><span class="small stock-out">Sold out</span><% } else if (p.size) { %><span class="small muted"><%= p.size.split('/')[0].trim() %></span><% } %>
+    </div>
+    <% if (p.stock > 0) { %>
+    <form class="add" action="/cart/add" method="post">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="productId" value="<%= p._id %>"><input type="hidden" name="back" value="<%= url %>">
+      <button class="btn btn-primary" type="submit" aria-label="Add <%= p.title %> to cart">Add to cart</button>
+    </form>
+    <% } %>
+  </div>
+</article>

@@ -1,0 +1,17 @@
+<aside class="dash-nav" aria-label="<%= area === 'admin' ? 'Admin' : 'Seller' %> navigation">
+  <div class="who">
+    <div class="eyebrow" style="margin:0"><%= area === 'admin' ? 'Admin panel' : 'Seller center' %></div>
+    <strong><%= user.seller && user.seller.storeName && area === 'seller' ? user.seller.storeName : user.name %></strong>
+  </div>
+  <% const links = area === 'admin' ? [
+      ['/admin', 'Dashboard'], ['/admin/orders', 'Orders'], ['/admin/products', 'Catalog'], ['/admin/users', 'Users & sellers'],
+      ['/admin/payouts', 'Seller payouts'], ['/admin/reviews', 'Reviews'], ['/admin/messages', 'Messages'], ['/seller/products/new', '+ Add product']
+    ] : [
+      ['/seller', 'Dashboard'], ['/seller/orders', 'Orders'], ['/seller/products', 'Products'], ['/seller/products/new', '+ Add product'], ['/account', 'My account']
+    ];
+  const cur = (typeof active !== 'undefined' ? active : path); %>
+  <% links.forEach(function (l) { %>
+    <a href="<%= l[0] %>" class="<%= cur === l[0] ? 'on' : '' %>"><%= l[1] %></a>
+  <% }) %>
+  <form action="/logout" method="post" style="margin-top:8px"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-ghost btn-sm btn-block" type="submit">Sign out</button></form>
+</aside>

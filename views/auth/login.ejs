@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+<div class="container auth-wrap">
+  <div class="card auth-card">
+    <h1 style="font-size:1.8rem">Welcome back</h1>
+    <p class="muted">Sign in to checkout, track orders and manage your store.</p>
+    <% if (error) { %><div class="alert alert-error" role="alert"><%= error %></div><% } %>
+    <form action="/login" method="post" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="next" value="<%= next %>">
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required value="<%= email %>"></div>
+      <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+    </form>
+    <hr>
+    <p class="center small">New to <%= site.name %>? <a href="/register<%= next ? '?next=' + encodeURIComponent(next) : '' %>">Create an account</a></p>
+  </div>
+</div>
+<%- include('../partials/footer') %>

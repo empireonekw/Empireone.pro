@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<div class="container dash">
+  <%- include('../partials/dash-nav', { area: 'admin' }) %>
+  <section>
+    <h1>Orders</h1>
+    <form class="row" action="/admin/orders" method="get" style="margin-bottom:16px">
+      <input type="search" name="q" placeholder="Order # or email" value="<%= f.q %>" style="max-width:260px">
+      <select name="status" style="width:auto" data-autosubmit><option value="">All (excl. abandoned)</option><% ['pending', 'paid', 'processing', 'shipped', 'delivered', 'cancelled', 'refunded'].forEach(function (s) { %><option <%= f.status === s ? 'selected' : '' %>><%= s %></option><% }) %></select>
+      <button class="btn btn-outline btn-sm">Filter</button>
+    </form>
+    <div class="table-wrap"><table class="t">
+      <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+      <tbody>
+      <% if (!orders.length) { %><tr><td colspan="6" class="muted">No orders.</td></tr><% } %>
+      <% orders.forEach(function (o) { %>
+        <tr><td><a href="/admin/orders/<%= o._id %>"><strong><%= o.orderNumber %></strong></a></td><td><%= o.user ? o.user.name : '' %><div class="small muted"><%= o.email %></div></td><td class="small"><%= fmtDate(o.createdAt) %></td><td><%= o.items.reduce(function (a, i) { return a + i.qty; }, 0) %></td><td><%= money(o.totalCents) %></td><td><span class="pill <%= o.status %>"><%= o.status %></span></td></tr>
+      <% }) %>
+      </tbody>
+    </table></div>
+  </section>
+</div>
+<%- include('../partials/footer') %>

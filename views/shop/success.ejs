@@ -1,0 +1,11 @@
+<%- include('../partials/header') %>
+<div class="container" style="max-width:720px;padding:48px 0 64px">
+  <div class="card center">
+    <div style="font-size:3rem" aria-hidden="true">✓</div>
+    <h1>Thank you for your order!</h1>
+    <p>Order <strong><%= order.orderNumber %></strong> is confirmed. A receipt has been sent to <strong><%= order.email %></strong>.</p>
+    <p class="muted small">Orders ship in <%= site.handlingTime %>. You'll see tracking details in your account as soon as your order ships.</p>
+    <div class="row" style="justify-content:center"><a class="btn btn-primary" href="/account/orders/<%= order.orderNumber %>">View order</a><a class="btn btn-outline" href="/shop">Continue shopping</a></div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

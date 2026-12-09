@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+<div class="container" style="padding:32px 0 64px;max-width:900px">
+  <a href="/account" class="small">← Back to account</a>
+  <div class="row" style="margin-top:8px"><h1 style="margin:0">Order <%= order.orderNumber %></h1><span class="pill <%= order.status %>"><%= order.status %></span></div>
+  <p class="muted">Placed <%= fmtDate(order.createdAt) %></p>
+  <div class="cart-layout" style="padding:0">
+    <section>
+      <% order.items.forEach(function (i) { %>
+        <div class="cart-line">
+          <img src="<%= i.image %>" alt="">
+          <div>
+            <div class="small muted"><%= i.brand %></div><strong><%= i.title %></strong>
+            <div class="small muted">Qty <%= i.qty %> · <%= money(i.priceCents) %> each</div>
+            <div class="small" style="margin-top:4px"><span class="pill <%= i.fulfillment.status %>"><%= i.fulfillment.status %></span>
+              <% if (i.fulfillment.trackingNumber) { %> <%= i.fulfillment.carrier %> · <strong><%= i.fulfillment.trackingNumber %></strong><% } %></div>
+          </div>
+          <strong><%= money(i.priceCents * i.qty) %></strong>
+        </div>
+      <% }) %>
+    </section>
+    <aside class="card summary">
+      <h3>Summary</h3>
+      <div class="line"><span>Subtotal</span><span><%= money(order.subtotalCents) %></span></div>
+      <div class="line"><span>Shipping</span><span><%= order.shippingCents ? money(order.shippingCents) : 'Free' %></span></div>
+      <div class="line"><span>Tax</span><span><%= money(order.taxCents) %></span></div>
+      <div class="line total"><span>Total</span><span><%= money(order.totalCents) %></span></div>
+      <% const a = order.shippingAddress || {}; if (a.line1) { %>
+        <h3 style="margin-top:18px">Ship to</h3>
+        <p class="small"><%= a.name %><br><%= a.line1 %><%= a.line2 ? ', ' + a.line2 : '' %><br><%= a.city %>, <%= a.state %> <%= a.postalCode %></p>
+      <% } %>
+      <p class="small muted">Need help? <a href="/contact">Contact us</a> with your order number. Returns accepted within <%= site.returnDays %> days of delivery — see <a href="/return-policy">Return Policy</a>.</p>
+    </aside>
+  </div>
+</div>
+<%- include('../partials/footer') %>

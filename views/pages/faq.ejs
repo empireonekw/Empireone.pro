@@ -1,0 +1,17 @@
+<%- include('../partials/page-top') %>
+<% const faqs = [
+  ['Are your products authentic?', 'Yes. Every product is new, sealed and sourced directly from the brand or an authorized distributor. All marketplace sellers are vetted before they can list.'],
+  ['How long does shipping take?', 'Orders ship within ' + site.handlingTime + ' and arrive in ' + site.transitTime + ' via standard shipping. Shipping is free on orders over ' + money(site.freeShippingThresholdCents) + '.'],
+  ['How do I track my order?', 'Sign in and open “My account” → your order. Tracking appears as soon as your order ships.'],
+  ['What is your return policy?', 'Unopened items can be returned within ' + site.returnDays + ' days of delivery for a full refund. Damaged, defective or incorrect items are always covered. See our Return Policy for details.'],
+  ['Which payment methods do you accept?', 'Visa, Mastercard, American Express, Discover, Apple Pay, Google Pay and Link — processed securely by Stripe.'],
+  ['Where can I find the ingredients?', 'Every product page lists the complete INCI ingredient list, directions and warnings under “Ingredients” and “Warnings & safety”.'],
+  ['Can I use these products if I\'m pregnant or have sensitive skin?', 'Always patch test first. For retinoids and other active ingredients during pregnancy or for skin conditions, consult your physician before use.'],
+  ['How do I sell on ' + site.name + '?', 'Create an account and apply via “Sell on ' + site.name + '”. Our team reviews applications within 1–2 business days.']
+]; %>
+<% faqs.forEach(function (f) { %>
+  <details class="acc"><summary><%= f[0] %></summary><div><%= f[1] %></div></details>
+<% }) %>
+<script type="application/ld+json"><%- JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(function (f) { return { '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } }; }) }).replace(/</g, '\\u003c') %></script>
+<p style="margin-top:24px">Still need help? <a href="/contact">Contact our team</a>.</p>
+<%- include('../partials/page-bottom') %>

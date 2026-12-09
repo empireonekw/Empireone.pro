@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+<div class="container dash">
+  <%- include('../partials/dash-nav', { area: 'admin', active: '/admin/orders' }) %>
+  <section>
+    <a href="/admin/orders" class="small">← All orders</a>
+    <div class="row"><h1 style="margin:0">Order <%= order.orderNumber %></h1><span class="pill <%= order.status %>"><%= order.status %></span></div>
+    <p class="muted"><%= fmtDate(order.createdAt) %> · <%= order.user ? order.user.name : '' %> · <%= order.email %> · Stripe PI: <code><%= order.payment.paymentIntentId || '—' %></code></p>
+    <div class="table-wrap"><table class="t">
+      <thead><tr><th></th><th>Item</th><th>Seller</th><th>Qty</th><th>Price</th><th>Fulfillment</th></tr></thead>
+      <tbody><% order.items.forEach(function (i) { %>
+        <tr><td><img src="<%= i.image %>" alt=""></td><td><%= i.title %><div class="small muted">SKU <%= i.sku %></div></td><td class="small"><%= i.seller ? (i.seller.seller && i.seller.seller.storeName) || i.seller.name : '—' %></td><td><%= i.qty %></td><td><%= money(i.priceCents * i.qty) %></td>
+          <td><span class="pill <%= i.fulfillment.status %>"><%= i.fulfillment.status %></span><div class="small"><%= i.fulfillment.carrier || '' %> <%= i.fulfillment.trackingNumber || '' %></div></td></tr>
+      <% }) %></tbody>
+    </table></div>
+    <div class="grid-3" style="margin-top:20px">
+      <div class="card">
+        <h3>Totals</h3>
+        <div class="small">Subtotal: <%= money(order.subtotalCents) %><br>Shipping: <%= money(order.shippingCents) %><br>Tax: <%= money(order.taxCents) %><br><strong>Total: <%= money(order.totalCents) %></strong></div>
+      </div>
+      <div class="card">
+        <h3>Ship to</h3>
+        <% const a = order.shippingAddress || {}; %>
+        <p class="small"><%= a.name %><br><%= a.line1 %> <%= a.line2 || '' %><br><%= a.city %>, <%= a.state %> <%= a.postalCode %><br><%= a.country %><br><%= a.phone %></p>
+      </div>
+      <div class="card">
+        <h3>Update</h3>
+        <form action="/admin/orders/<%= order._id %>/status" method="post">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <select name="status"><% ['paid', 'processing', 'shipped', 'delivered', 'cancelled'].forEach(function (s) { %><option <%= order.status === s ? 'selected' : '' %>><%= s %></option><% }) %></select>
+          <textarea name="notes" rows="2" placeholder="Internal notes" style="margin-top:8px;min-height:60px"><%= order.notes || '' %></textarea>
+          <button class="btn btn-outline btn-sm" style="margin-top:8px">Save</button>
+        </form>
+        <% if (stripeOn && order.payment.paymentIntentId && order.status !== 'refunded') { %>
+          <hr>
+          <form action="/admin/orders/<%= order._id %>/refund" method="post" data-confirm="Issue this refund through Stripe? This cannot be undone.">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <label for="amt" class="small">Refund amount (blank = full)</label>
+            <input id="amt" name="amount" type="number" step="0.01" min="0.5" max="<%= (order.totalCents / 100).toFixed(2) %>" placeholder="<%= (order.totalCents / 100).toFixed(2) %>">
+            <button class="btn btn-danger btn-sm" style="margin-top:8px">Refund via Stripe</button>
+          </form>
+        <% } %>
+      </div>
+    </div>
+  </section>
+</div>
+<%- include('../partials/footer') %>

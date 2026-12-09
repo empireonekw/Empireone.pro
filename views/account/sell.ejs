@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<div class="container" style="padding:32px 0 64px;max-width:760px">
+  <div class="eyebrow">Seller program</div>
+  <h1>Sell on <%= site.name %></h1>
+  <p class="muted">We partner with legitimate beauty brands and authorized distributors. Every applicant and every listing is reviewed for authenticity, labeling and safety compliance.</p>
+  <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+  <form class="card" action="/account/sell" method="post">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="grid-2">
+      <div class="field"><label for="storeName">Store / brand name *</label><input id="storeName" name="storeName" type="text" required></div>
+      <div class="field"><label for="legalName">Legal business name *</label><input id="legalName" name="legalName" type="text" required></div>
+      <div class="field"><label for="phone">Business phone *</label><input id="phone" name="phone" type="tel" required></div>
+      <div class="field"><label for="website">Website (optional)</label><input id="website" name="website" type="url" placeholder="https://"></div>
+    </div>
+    <div class="field"><label for="bio">Tell us about your products</label><textarea id="bio" name="bio" maxlength="600" placeholder="Product types, where they're manufactured, certifications…"></textarea></div>
+    <div class="alert alert-info small">Requirements: products must be new, authentic and in original packaging; include a full ingredient (INCI) list; carry GS1-issued UPC/GTIN barcodes; make no drug or disease claims; and comply with FDA cosmetic labeling rules (incl. MoCRA facility registration and product listing where applicable).</div>
+    <div class="field"><label class="check"><input type="checkbox" name="agree" required> <span>I have read and agree to the <a href="/seller-agreement" target="_blank">Seller Agreement</a> (<%= site.commissionPercent %>% commission per sale).</span></label></div>
+    <button class="btn btn-primary">Submit application</button>
+  </form>
+</div>
+<%- include('../partials/footer') %>

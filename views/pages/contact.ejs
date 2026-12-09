@@ -1,0 +1,29 @@
+<%- include('../partials/page-top') %>
+<div class="grid-2" style="align-items:start">
+  <div>
+    <h2 style="margin-top:0">Customer care</h2>
+    <p>We reply to every message within <strong>1 business day</strong>.</p>
+    <p><strong>Email:</strong> <a href="mailto:<%= site.email %>"><%= site.email %></a><br>
+       <strong>Phone:</strong> <a href="tel:<%= site.phone.replace(/[^+\d]/g, '') %>"><%= site.phone %></a><br>
+       <strong>Hours:</strong> <%= site.hours %></p>
+    <p><strong><%= site.legalName %></strong><br><%= site.address %></p>
+    <p class="small muted">For order questions, include your order number (starts with “EO-”). You can also track orders in <a href="/account">your account</a>.</p>
+  </div>
+  <div>
+    <% if (sent) { %><div class="alert alert-success">Thanks — your message was received. We'll reply by email within 1 business day.</div><% } %>
+    <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+    <form class="card" action="/contact" method="post">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div style="position:absolute;left:-5000px" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="field"><label for="cname">Name</label><input id="cname" name="name" type="text" required value="<%= form.name || (user ? user.name : '') %>"></div>
+      <div class="field"><label for="cemail">Email</label><input id="cemail" name="email" type="email" required value="<%= form.email || (user ? user.email : '') %>"></div>
+      <div class="grid-2">
+        <div class="field"><label for="ctopic">Topic</label><select id="ctopic" name="topic"><% ['Order status', 'Return or refund', 'Product question', 'Damaged / wrong item', 'Selling on EmpireOne', 'Other'].forEach(function (t) { %><option <%= form.topic === t ? 'selected' : '' %>><%= t %></option><% }) %></select></div>
+        <div class="field"><label for="corder">Order # (optional)</label><input id="corder" name="orderNumber" type="text" value="<%= form.orderNumber || '' %>"></div>
+      </div>
+      <div class="field"><label for="cbody">Message</label><textarea id="cbody" name="body" required><%= form.body || '' %></textarea></div>
+      <button class="btn btn-primary">Send message</button>
+    </form>
+  </div>
+</div>
+<%- include('../partials/page-bottom') %>

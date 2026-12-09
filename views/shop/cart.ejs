@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+<div class="container">
+  <h1 style="margin-top:32px">Your cart</h1>
+  <% if (canceled) { %><div class="alert alert-info">Checkout was canceled — your cart is saved.</div><% } %>
+  <% cart.notices.forEach(function (n) { %><div class="alert alert-warn"><%= n %></div><% }) %>
+</div>
+<% if (!cart.items.length) { %>
+  <div class="container" style="padding:24px 0 64px"><div class="card center"><h3>Your cart is empty</h3><p class="muted">Discover serums and cosmetics loved by our customers.</p><a class="btn btn-primary" href="/shop">Start shopping</a></div></div>
+<% } else { %>
+<div class="container cart-layout" style="padding-top:8px">
+  <section aria-label="Cart items">
+    <% cart.items.forEach(function (i) { const p = i.product; %>
+      <div class="cart-line">
+        <a href="/product/<%= p.slug %>"><img src="<%= p.image %>" alt="<%= p.title %>"></a>
+        <div>
+          <div class="small muted"><%= p.brand %></div>
+          <a href="/product/<%= p.slug %>" style="color:var(--text);font-weight:600"><%= p.title %></a>
+          <div class="small muted"><%= p.size %> · <%= money(p.priceCents) %> each</div>
+          <div class="row" style="margin-top:8px">
+            <form action="/cart/update" method="post">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="productId" value="<%= p._id %>">
+              <div class="qty" data-autosubmit="1"><button type="button" data-step="-1" aria-label="Decrease">−</button><input name="qty" type="number" value="<%= i.qty %>" min="1" max="<%= Math.min(10, p.stock) %>" aria-label="Quantity" onchange="this.form.submit()"><button type="button" data-step="1" aria-label="Increase">+</button></div>
+            </form>
+            <form action="/cart/remove" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="productId" value="<%= p._id %>"><button class="btn btn-ghost btn-sm">Remove</button></form>
+          </div>
+        </div>
+        <strong><%= money(i.lineCents) %></strong>
+      </div>
+    <% }) %>
+  </section>
+  <aside class="card summary" aria-label="Order summary">
+    <h3>Order summary</h3>
+    <% const left = site.freeShippingThresholdCents - cart.subtotalCents; %>
+    <% if (left > 0) { %>
+      <p class="small" style="margin:0">You're <strong><%= money(left) %></strong> away from free shipping.</p>
+      <div class="ship-bar"><span style="width:<%= Math.min(100, cart.subtotalCents / site.freeShippingThresholdCents * 100) %>%"></span></div>
+    <% } else { %><p class="small stock-ok">🎉 You've unlocked free shipping!</p><% } %>
+    <div class="line"><span>Subtotal</span><span><%= money(cart.subtotalCents) %></span></div>
+    <div class="line"><span>Shipping</span><span><%= cart.shippingCents ? money(cart.shippingCents) : 'Free' %></span></div>
+    <div class="line muted small"><span>Sales tax</span><span>Calculated at checkout</span></div>
+    <div class="line total"><span>Total</span><span><%= money(cart.totalCents) %></span></div>
+    <form action="/checkout" method="post" style="margin-top:16px">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button class="btn btn-primary btn-block" type="submit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg> <%= user ? 'Secure checkout' : 'Sign in to checkout' %></button>
+    </form>
+    <div class="pay-icons" aria-label="Accepted payments"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>DISCOVER</span><span>APPLE PAY</span><span>G PAY</span></div>
+    <p class="small muted center" style="margin-top:12px">Payments processed securely by Stripe. We never store your card details. By placing an order you agree to our <a href="/terms">Terms</a> and <a href="/return-policy">Return Policy</a>.</p>
+  </aside>
+</div>
+<% } %>
+<%- include('../partials/footer') %>

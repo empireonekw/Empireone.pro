@@ -1,0 +1,61 @@
+<%- include('../partials/header') %>
+<% const p = product; const editing = !!p._id; const v = function (k) { return p[k] == null ? '' : p[k]; }; %>
+<div class="container dash">
+  <%- include('../partials/dash-nav', { area: 'seller', active: '/seller/products/new' }) %>
+  <section>
+    <h1><%= editing ? 'Edit product' : 'Add a product' %></h1>
+    <% if (errors.length) { %><div class="alert alert-error" role="alert"><ul><% errors.forEach(function (e) { %><li><%= e %></li><% }) %></ul></div><% } %>
+    <form action="<%= editing ? '/seller/products/' + p._id : '/seller/products' %>?_csrf=<%= csrfToken %>" method="post" enctype="multipart/form-data" class="stack">
+      <div class="card">
+        <h3>Basics</h3>
+        <div class="field"><label for="title">Product title *</label><input id="title" name="title" type="text" maxlength="140" required value="<%= v('title') %>"><div class="hint">Format: Key ingredient + product type + size benefit — e.g. “20% Vitamin C Brightening Serum”.</div></div>
+        <div class="grid-3">
+          <div class="field"><label for="brand">Brand *</label><input id="brand" name="brand" type="text" required value="<%= v('brand') %>"></div>
+          <div class="field"><label for="category">Category *</label><select id="category" name="category" required><option value="">Choose…</option><% site.categories.forEach(function (c) { %><option <%= p.category === c ? 'selected' : '' %>><%= c %></option><% }) %></select></div>
+          <div class="field"><label for="size">Size / net contents</label><input id="size" name="size" type="text" placeholder="30 ml / 1.0 fl oz" value="<%= v('size') %>"></div>
+        </div>
+        <div class="field"><label for="shortDescription">Short description</label><input id="shortDescription" name="shortDescription" type="text" maxlength="240" value="<%= v('shortDescription') %>"></div>
+        <div class="field"><label for="description">Full description</label><textarea id="description" name="description" rows="5"><%= v('description') %></textarea><div class="hint">Describe appearance only (“visibly brightens”). Drug claims like “treats acne” or “cures” are blocked.</div></div>
+        <div class="field"><label for="keyBenefits">Key benefits (one per line)</label><textarea id="keyBenefits" name="keyBenefits" rows="3"><%= (p.keyBenefits || []).join('\n') %></textarea></div>
+        <div class="field"><label>Skin types</label><div class="row"><% site.skinTypes.forEach(function (s) { %><label class="check" style="margin:0"><input type="checkbox" name="skinTypes" value="<%= s %>" <%= (p.skinTypes || []).includes(s) ? 'checked' : '' %>> <%= s %></label><% }) %></div></div>
+      </div>
+
+      <div class="card">
+        <h3>Compliance & safety</h3>
+        <div class="field"><label for="ingredients">Full ingredient list (INCI) *</label><textarea id="ingredients" name="ingredients" rows="4" required><%= v('ingredients') %></textarea><div class="hint">Exactly as printed on the package, in descending order of predominance.</div></div>
+        <div class="field"><label for="howToUse">Directions for use</label><textarea id="howToUse" name="howToUse" rows="3"><%= v('howToUse') %></textarea></div>
+        <div class="field"><label for="warnings">Warnings</label><textarea id="warnings" name="warnings" rows="3"><%= v('warnings') %></textarea></div>
+        <div class="field"><label for="countryOfOrigin">Country of origin</label><input id="countryOfOrigin" name="countryOfOrigin" type="text" value="<%= v('countryOfOrigin') %>"></div>
+      </div>
+
+      <div class="card">
+        <h3>Pricing & inventory</h3>
+        <div class="grid-3">
+          <div class="field"><label for="price">Price (USD) *</label><input id="price" name="price" type="number" step="0.01" min="0.5" required value="<%= p.priceCents ? (p.priceCents / 100).toFixed(2) : '' %>"></div>
+          <div class="field"><label for="compareAt">Compare-at price</label><input id="compareAt" name="compareAt" type="number" step="0.01" min="0" value="<%= p.compareAtCents ? (p.compareAtCents / 100).toFixed(2) : '' %>"><div class="hint">Only a genuine former price.</div></div>
+          <div class="field"><label for="stock">Stock quantity</label><input id="stock" name="stock" type="number" min="0" value="<%= v('stock') || 0 %>"></div>
+          <div class="field"><label for="sku">SKU *</label><input id="sku" name="sku" type="text" required value="<%= v('sku') %>"></div>
+          <div class="field"><label for="gtin">UPC / GTIN</label><input id="gtin" name="gtin" type="text" inputmode="numeric" maxlength="14" value="<%= v('gtin') %>"><div class="hint">GS1-issued, 12–14 digits. Required for Walmart.</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Images</h3>
+        <% if (editing && p.images && p.images.length) { %>
+          <div class="row" style="margin-bottom:14px"><% p.images.forEach(function (src) { %>
+            <label class="check" style="flex-direction:column;align-items:center;margin:0"><img src="<%= src %>" alt="" style="width:90px;height:90px;object-fit:cover;border-radius:10px"><span class="small"><input type="checkbox" name="keepImages" value="<%= src %>" checked> keep</span></label>
+          <% }) %></div>
+        <% } %>
+        <div class="field"><label for="images">Upload photos (JPG/PNG/WebP, max 4 MB each)</label><input id="images" name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple></div>
+        <div class="field"><label for="imageUrls">…or image URLs (one per line, https)</label><textarea id="imageUrls" name="imageUrls" rows="2"><%= editing ? '' : (p.images || []).join('\n') %></textarea><div class="hint">Walmart standard: white background, product fills 85% of frame, min 1500×1500 px.</div></div>
+      </div>
+
+      <div class="row">
+        <button class="btn btn-primary" type="submit" name="saveAs" value="publish"><%= user.role === 'admin' ? 'Save & publish' : 'Submit for review' %></button>
+        <button class="btn btn-outline" type="submit" name="saveAs" value="draft">Save as draft</button>
+        <a class="btn btn-ghost" href="/seller/products">Cancel</a>
+      </div>
+    </form>
+  </section>
+</div>
+<%- include('../partials/footer') %>

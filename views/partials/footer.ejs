@@ -1,0 +1,60 @@
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="/"><span class="crown" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7z"/></svg></span><span><%= site.name %></span></a>
+        <p class="muted small" style="margin-top:12px"><%= site.tagline %>. Curated skincare and cosmetics from verified brands, shipped from the USA.</p>
+        <address class="small" style="font-style:normal;color:var(--text-2)">
+          <strong><%= site.legalName %></strong><br>
+          <%= site.address %><br>
+          <a href="tel:<%= site.phone.replace(/[^+\d]/g, '') %>"><%= site.phone %></a> · <a href="mailto:<%= site.email %>"><%= site.email %></a><br>
+          <span class="muted"><%= site.hours %></span>
+        </address>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="/shop?category=Serums">Serums</a></li>
+          <li><a href="/shop?category=Moisturizers">Moisturizers</a></li>
+          <li><a href="/shop?category=Makeup">Makeup</a></li>
+          <li><a href="/shop?sort=newest">New arrivals</a></li>
+          <li><a href="/shop?sort=bestselling">Best sellers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Customer care</h4>
+        <ul>
+          <li><a href="/contact">Contact us</a></li>
+          <li><a href="/shipping-policy">Shipping policy</a></li>
+          <li><a href="/return-policy">Returns & refunds</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="/account">Track your order</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/product-safety">Product safety</a></li>
+          <li><a href="/account/sell">Sell on <%= site.name %></a></li>
+          <li><a href="/privacy-policy">Privacy policy</a></li>
+          <li><a href="/terms">Terms of service</a></li>
+          <li><a href="/accessibility">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <%= new Date().getFullYear() %> <%= site.legalName %>. All rights reserved.</span>
+      <span>Secure checkout by Stripe · Visa · Mastercard · Amex · Discover · Apple Pay · Google Pay</span>
+      <span><a href="/privacy-policy#do-not-sell">Do Not Sell or Share My Personal Information</a></span>
+    </div>
+  </div>
+</footer>
+<div class="cookie" id="cookie" role="dialog" aria-label="Cookie notice">
+  <p>We use only essential cookies to keep you signed in and remember your cart. We don't use advertising trackers. See our <a href="/privacy-policy">Privacy Policy</a>.</p>
+  <div class="row"><button class="btn btn-primary btn-sm" data-cookie="ok">OK</button><button class="btn btn-ghost btn-sm" data-cookie="essential">Essential only</button></div>
+</div>
+<script src="/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+<div class="container dash">
+  <%- include('../partials/dash-nav', { area: 'admin' }) %>
+  <section>
+    <h1>Customer messages</h1>
+    <p class="muted">From the Contact form. Walmart expects responses within 24–48 hours.</p>
+    <% if (!messages.length) { %><div class="card"><p class="muted" style="margin:0">No messages.</p></div><% } %>
+    <% messages.forEach(function (m) { %>
+      <div class="card" style="margin-bottom:12px">
+        <div class="row"><strong><%= m.topic || 'General' %></strong><span class="pill <%= m.status %>"><%= m.status %></span><span class="spacer"></span><span class="small muted"><%= fmtDate(m.createdAt) %></span></div>
+        <div class="small muted"><%= m.name %> · <a href="mailto:<%= m.email %>"><%= m.email %></a><%= m.orderNumber ? ' · Order ' + m.orderNumber : '' %></div>
+        <p style="margin:10px 0;white-space:pre-line"><%= m.body %></p>
+        <% if (m.status === 'open') { %><form action="/admin/messages/<%= m._id %>/resolve" method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-outline btn-sm">Mark resolved</button></form><% } %>
+      </div>
+    <% }) %>
+  </section>
+</div>
+<%- include('../partials/footer') %>

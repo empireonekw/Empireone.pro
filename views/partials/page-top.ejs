@@ -1,0 +1,14 @@
+<%- include('header') %>
+<section class="page-hero">
+  <div class="container">
+    <div class="eyebrow"><%= ['about', 'contact', 'faq'].includes(page) ? 'Help center' : 'Policies' %></div>
+    <h1 style="margin:0"><%= title %></h1>
+    <% if (!['about', 'contact'].includes(page)) { %><p class="muted small" style="margin:6px 0 0">Last updated: <%= site.policiesUpdated %></p><% } %>
+    <nav class="policy-nav" aria-label="Policies">
+      <% [['about', 'About'], ['contact', 'Contact'], ['faq', 'FAQ'], ['shipping-policy', 'Shipping'], ['return-policy', 'Returns'], ['privacy-policy', 'Privacy'], ['terms', 'Terms'], ['product-safety', 'Product safety'], ['accessibility', 'Accessibility'], ['seller-agreement', 'Seller agreement']].forEach(function (l) { %>
+        <a href="/<%= l[0] %>" class="<%= page === l[0] ? 'on' : '' %>"><%= l[1] %></a>
+      <% }) %>
+    </nav>
+  </div>
+</section>
+<div class="container"><article class="prose">

@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+<div class="container dash">
+  <%- include('../partials/dash-nav', { area: 'seller' }) %>
+  <section>
+    <h1>Orders to fulfil</h1>
+    <p class="muted">Ship within <%= site.handlingTime %> and enter the carrier + tracking number. Customers see tracking in their account.</p>
+    <% if (!orders.length) { %><div class="card"><p class="muted" style="margin:0">No paid orders yet.</p></div><% } %>
+    <% orders.forEach(function (o) {
+         const mine = isAdmin ? o.items : o.items.filter(function (i) { return String(i.seller) === me; });
+         const open = mine.some(function (i) { return i.fulfillment.status === 'unfulfilled'; });
+         const shipped = mine.some(function (i) { return i.fulfillment.status === 'shipped'; });
+         const a = o.shippingAddress || {}; %>
+      <div class="card" style="margin-bottom:14px">
+        <div class="row"><strong><%= o.orderNumber %></strong><span class="muted small"><%= fmtDate(o.createdAt) %></span><span class="pill <%= o.status %>"><%= o.status %></span><span class="spacer"></span>
+          <span class="small muted">Ship to: <%= a.name %>, <%= a.line1 %><%= a.line2 ? ' ' + a.line2 : '' %>, <%= a.city %>, <%= a.state %> <%= a.postalCode %></span></div>
+        <div class="table-wrap" style="margin-top:12px"><table class="t">
+          <thead><tr><th>Item</th><th>SKU</th><th>Qty</th><th>Status</th><th>Tracking</th></tr></thead>
+          <tbody><% mine.forEach(function (i) { %>
+            <tr><td><%= i.title %></td><td><%= i.sku %></td><td><%= i.qty %></td><td><span class="pill <%= i.fulfillment.status %>"><%= i.fulfillment.status %></span></td><td class="small"><%= i.fulfillment.carrier || '' %> <%= i.fulfillment.trackingNumber || '—' %></td></tr>
+          <% }) %></tbody>
+        </table></div>
+        <% if (open) { %>
+        <form class="row" action="/seller/orders/<%= o._id %>/ship" method="post" style="margin-top:12px">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <select name="carrier" required style="width:auto"><option value="">Carrier…</option><% ['USPS', 'UPS', 'FedEx', 'DHL', 'OnTrac', 'LaserShip'].forEach(function (c) { %><option><%= c %></option><% }) %></select>
+          <input name="trackingNumber" type="text" placeholder="Tracking number" required style="width:auto;flex:1">
+          <button class="btn btn-primary btn-sm">Mark shipped</button>
+        </form>
+        <% } else if (shipped) { %>
+        <form action="/seller/orders/<%= o._id %>/ship" method="post" style="margin-top:12px"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="delivered" value="1"><button class="btn btn-outline btn-sm">Mark delivered</button></form>
+        <% } %>
+      </div>
+    <% }) %>
+  </section>
+</div>
+<%- include('../partials/footer') %>
