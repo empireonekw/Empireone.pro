@@ -10,8 +10,9 @@
   <meta property="og:title" content="<%= title || site.name %>">
   <meta property="og:description" content="<%= description %>">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#6d2a8f">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236d2a8f'/><text x='16' y='22' font-family='Georgia' font-size='17' text-anchor='middle' fill='%23f59e0b'>E</text></svg>">
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12100e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23231c17'/><text x='16' y='22.5' font-family='Georgia' font-size='18' font-style='italic' text-anchor='middle' fill='%23d8894a'>E</text></svg>">
   <script>
     (function () {
       try {
@@ -23,14 +24,13 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <script type="application/ld+json"><%- JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: site.name, legalName: site.legalName, url: site.url, email: site.email, telephone: site.phone, address: site.address }) %></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="promo-bar"><div class="container"><span class="big">Free shipping over <%= money(site.freeShippingThresholdCents) %></span><span class="chip"><%= site.returnDays %>-day returns</span></div></div>
-<div class="announce" style="padding:8px 12px">Authentic skincare &amp; cosmetics · Full ingredient lists · Secure Stripe checkout</div>
 <header class="site-header">
   <div class="container header-row">
     <a class="logo" href="/" aria-label="<%= site.name %> home">

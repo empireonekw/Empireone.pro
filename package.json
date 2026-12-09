@@ -26,7 +26,8 @@
     "mongoose": "^8.9.5",
     "morgan": "^1.10.0",
     "multer": "^2.0.1",
-    "stripe": "^17.7.0"
+    "stripe": "^17.7.0",
+    "three": "^0.170.0"
   },
   "devDependencies": {
     "mongodb-memory-server": "^10.1.3"

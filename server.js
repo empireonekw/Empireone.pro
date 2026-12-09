@@ -49,6 +49,7 @@ const isProd = process.env.NODE_ENV === 'production';
   app.use(express.urlencoded({ extended: false, limit: '200kb' }));
   app.use(express.json({ limit: '200kb' }));
   app.use(express.static(path.join(__dirname, 'public'), { maxAge: isProd ? '7d' : 0 }));
+  app.use('/vendor/three', express.static(path.join(__dirname, 'node_modules/three'), { maxAge: isProd ? '30d' : 0 }));
 
   // Generated packshot art for products without uploaded photos.
   app.get('/img/product.svg', (req, res) => {

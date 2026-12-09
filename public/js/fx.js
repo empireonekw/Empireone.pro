@@ -1,7 +1,28 @@
-/* EmpireOne 3D motion: card tilt, scroll reveal, hero parallax, interactive 3D bottle.
+/* EmpireOne motion: counters, card tilt, scroll reveal, headline reveal, photo parallax.
    Skipped entirely for users who prefer reduced motion. */
 (function () {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── Animated counters (final value shown immediately if motion is reduced) ──
+  var counters = document.querySelectorAll('[data-count]');
+  function finish(el) { el.textContent = el.dataset.count + (el.dataset.suffix || ''); }
+  if (reduced || !('IntersectionObserver' in window)) counters.forEach(finish);
+  else {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        cio.unobserve(en.target);
+        var el = en.target, to = parseFloat(el.dataset.count) || 0, t0 = performance.now(), dur = 1600;
+        (function step(now) {
+          var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+          el.textContent = Math.round(to * e) + (el.dataset.suffix || '');
+          if (k < 1) requestAnimationFrame(step);
+        })(t0);
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function (el) { cio.observe(el); });
+  }
+  if (reduced) return;
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   // ── 3D tilt with moving glare ──────────────────────────
@@ -28,12 +49,12 @@
     });
   }
   if (fine) {
-    document.querySelectorAll('.p-card').forEach(function (c) { tilt(c, 7); });
-    document.querySelectorAll('.kpi, .gallery .main').forEach(function (c) { tilt(c, 4); });
+    document.querySelectorAll('.p-card').forEach(function (c) { tilt(c, 4); });
+    document.querySelectorAll('.kpi, .gallery .main').forEach(function (c) { tilt(c, 3); });
   }
 
   // ── Scroll reveal with stagger ─────────────────────────
-  var targets = document.querySelectorAll('.p-card, .section-head, .cat-tile, .trust .item, .kpi, .prose > h2, .newsletter, .showcase, .review, .cart-line, .auth-card');
+  var targets = document.querySelectorAll('.p-card, .section-head, .cat-tile, .trust .item, .kpi, .prose > h2, .newsletter, .banner, .spot > div, .review, .cart-line, .auth-card');
   if ('IntersectionObserver' in window) {
     var groups = new Map();
     targets.forEach(function (el) {
@@ -55,34 +76,26 @@
     targets.forEach(function (el) { io.observe(el); });
   }
 
-  // ── Hero orb parallax ──────────────────────────────────
-  var hero = document.querySelector('.hero-carousel');
-  if (hero && fine) {
-    var orbs = hero.querySelectorAll('.orb');
-    hero.addEventListener('pointermove', function (e) {
-      var r = hero.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      orbs.forEach(function (o, i) {
-        var k = (i + 1) * 18;
-        o.style.setProperty('--px', (x * k).toFixed(1) + 'px');
-        o.style.setProperty('--py', (y * k).toFixed(1) + 'px');
-      });
-    });
-  }
+  // ── Masked headline reveal ─────────────────────────────
+  document.querySelectorAll('[data-lines]').forEach(function (el) {
+    setTimeout(function () { el.classList.add('in'); }, 60);
+  });
 
-  // ── Interactive 3D bottle (follows the pointer) ────────
-  var stage = document.querySelector('.stage');
-  if (stage && fine) {
-    var rig = stage.querySelector('.rig');
-    stage.addEventListener('pointermove', function (e) {
-      var r = stage.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      rig.style.setProperty('--sry', (x * 40).toFixed(1) + 'deg');
-      rig.style.setProperty('--srx', (-10 - y * 24).toFixed(1) + 'deg');
-    });
-    stage.addEventListener('pointerleave', function () {
-      rig.style.setProperty('--sry', '0deg');
-      rig.style.setProperty('--srx', '-10deg');
-    });
+  // ── Parallax photos (spotlight) ───────────────────────
+  var par = document.querySelectorAll('[data-speed]');
+  if (par.length) {
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var vh = window.innerHeight;
+      par.forEach(function (el) {
+        var r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var off = (r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.speed);
+        el.style.transform = 'translate3d(0,' + off.toFixed(1) + 'px,0)';
+      });
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
   }
 })();

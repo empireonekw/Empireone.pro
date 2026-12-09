@@ -27,6 +27,8 @@ router.get('/', async (req, res) => {
   ]);
   res.render('shop/home', {
     title: '', featured, bestsellers, newest, banners,
+    spot: [U(catImages.Serums, 900), U(catImages['Toners & Essences'], 700)],
+    productCount: await Product.countDocuments(active),
     cats: site.categories.map((c) => ({ name: c, img: catImages[c] ? U(catImages[c], 300) : null })),
   });
 });

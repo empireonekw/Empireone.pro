@@ -1,82 +1,91 @@
 <%- include('../partials/header') %>
-<section class="hero-carousel" aria-label="Promotions">
-  <div class="orbs" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
-  <div class="container car-wrap">
-    <button class="car-btn prev" type="button" aria-label="Previous slide" data-car="-1">‹</button>
-    <div class="slides" id="slides">
-      <a class="slide promo" href="/shop?sort=bestselling">
-        <div class="txt">
-          <span class="tag-chip"><%= site.name %></span>
-          <h2>Skincare<br>Empire</h2>
-          <p style="margin-inline:auto">Serums, creams & color — with full ingredient lists on every product.</p>
-          <span class="btn">Shop best sellers</span>
-        </div>
-      </a>
-      <% banners.forEach(function (b) { %>
-        <a class="slide" href="<%= b.href %>">
-          <img src="<%= b.img %>" alt="" loading="eager">
-          <div class="txt">
-            <span class="tag-chip"><%= b.eyebrow %></span>
-            <h2><%= b.title %></h2>
-            <p><%= b.text %></p>
-            <span class="btn"><%= b.cta %> →</span>
-          </div>
-        </a>
-      <% }) %>
+<script type="importmap">{ "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }</script>
+
+<section class="hero3" aria-label="<%= site.name %>">
+  <div class="container">
+    <div class="copy">
+      <div class="eyebrow fade-up in" style="--d:0s">Clean formulas · Full INCI lists</div>
+      <h1 class="lines" data-lines>
+        <span class="ln"><span style="--i:0">Skincare that</span></span>
+        <span class="ln"><span style="--i:1">shows its <em>work.</em></span></span>
+      </h1>
+      <p class="lead fade-up" style="--d:.45s">Serums, moisturizers and color cosmetics from <%= site.name %> and vetted brands — every bottle listed with its full ingredients, directions and warnings.</p>
+      <div class="row fade-up" style="--d:.6s">
+        <a class="btn btn-primary" href="/shop?category=Serums">Shop serums</a>
+        <a class="btn btn-outline" href="/shop">Browse everything</a>
+      </div>
+      <div class="facts fade-up" style="--d:.75s">
+        <div><b data-count="<%= productCount %>">0</b><span>Formulas</span></div>
+        <div><b data-count="100" data-suffix="%">0</b><span>INCI listed</span></div>
+        <div><b data-count="<%= site.returnDays %>" data-suffix="-day">0</b><span>Returns</span></div>
+      </div>
     </div>
-    <button class="car-btn next" type="button" aria-label="Next slide" data-car="1">›</button>
+    <div class="scene" id="hero3d" aria-hidden="true">
+      <img class="fallback" src="<%= banners[0].img %>" alt="">
+      <div class="spec s1"><b>20% Vitamin C</b><span>Brightening serum · 30 ml</span></div>
+      <div class="spec s2"><b>pH 3.5</b><span>Stable L-ascorbic acid</span></div>
+      <div class="note">Drag to turn</div>
+    </div>
   </div>
 </section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <% const ings = ['Niacinamide', 'Hyaluronic Acid', 'Vitamin C', 'Ceramides', 'Retinol', 'Peptides', 'Squalane', 'Centella Asiatica', 'Salicylic Acid', 'Panthenol', 'Bakuchiol', 'Rosehip Oil']; %>
+    <% for (let k = 0; k < 2; k++) { ings.forEach(function (n) { %><span class="item"><%= n %><i></i></span><% }) } %>
+  </div>
+</div>
 
 <section class="section" style="padding-bottom:24px">
   <div class="container">
-    <div class="section-head"><div><div class="eyebrow">Shop by category</div><h2>Find your ritual</h2></div><a href="/shop">View all →</a></div>
+    <div class="section-head"><div><div class="eyebrow">Shop by category</div><h2>Find your ritual</h2></div><a class="link-arrow" href="/shop">View all <span>→</span></a></div>
     <div class="cat-grid">
       <% cats.forEach(function (c) { %>
-        <a class="cat-tile" href="/shop?category=<%= encodeURIComponent(c.name) %>"><img src="<%= c.img %>" alt="" loading="lazy"><%= c.name %></a>
+        <a class="cat-tile" href="/shop?category=<%= encodeURIComponent(c.name) %>"><span class="ph"><img src="<%= c.img %>" alt="" loading="lazy"></span><%= c.name %></a>
       <% }) %>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:8px">
-  <div class="container">
-    <div class="showcase">
-      <div>
-        <div class="eyebrow">The EmpireOne Lab</div>
-        <h2>Science you<br>can see</h2>
-        <p>Every formula lists its full INCI ingredients, directions and warnings — so you know exactly what goes on your skin.</p>
-        <div class="stats"><div><b>45+</b><span>Formulas</span></div><div><b>100%</b><span>INCI listed</span></div><div><b><%= site.returnDays %>-day</b><span>Returns</span></div></div>
-        <div class="row"><a class="btn btn-light" href="/shop?category=Serums">Explore serums →</a></div>
-      </div>
-      <div class="stage" aria-hidden="true">
-        <span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span>
-        <div class="rig">
-          <div class="ring"></div>
-          <div class="spin">
-            <% const letters = { 12: 'E', 13: 'M', 14: 'P', 15: 'I', 0: 'R', 1: 'E', 2: 'O', 3: 'N', 4: 'E' }; %>
-            <div class="disc bulbtop"></div>
-            <div class="cyl bulb"><% for (let n = 0; n < 16; n++) { %><i style="--n:<%= n %>"></i><% } %></div>
-            <div class="cyl collar"><% for (let n = 0; n < 16; n++) { %><i style="--n:<%= n %>"></i><% } %></div>
-            <div class="disc top"></div>
-            <div class="cyl body"><% for (let n = 0; n < 16; n++) { %><i style="--n:<%= n %>" class="<%= letters[n] ? 'lbl' : '' %>"><%= letters[n] || '' %></i><% } %></div>
-            <div class="disc bottom"></div>
-          </div>
-        </div>
-        <div class="floor"></div>
-      </div>
     </div>
   </div>
 </section>
 
 <% if (featured.length) { %>
-<section class="section" style="padding-top:24px">
+<section class="section" style="padding-top:32px">
   <div class="container">
-    <div class="section-head"><div><div class="eyebrow">Editor's picks</div><h2>Featured products</h2></div><a href="/shop">View all →</a></div>
+    <div class="section-head"><div><div class="eyebrow">Editor's picks</div><h2>Featured products</h2></div><a class="link-arrow" href="/shop">View all <span>→</span></a></div>
     <div class="products"><% featured.forEach(function (p) { %><%- include('../partials/card', { p }) %><% }) %></div>
   </div>
 </section>
 <% } %>
+
+<section class="section" style="padding-top:8px">
+  <div class="container banners">
+    <% banners.slice(0, 3).forEach(function (b) { %>
+      <a class="banner" href="<%= b.href %>">
+        <img src="<%= b.img %>" alt="" loading="lazy">
+        <div class="txt"><div class="k"><%= b.eyebrow %></div><h3><%= b.title %></h3><p><%= b.text %></p><span class="go"><%= b.cta %> →</span></div>
+      </a>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container spot">
+    <div class="pics" data-parallax-group>
+      <figure class="a" data-speed="-0.06"><img src="<%= spot[0] %>" alt="Serum dropper bottles" loading="lazy"></figure>
+      <figure class="b" data-speed="0.1"><img src="<%= spot[1] %>" alt="Toner and essence bottles" loading="lazy"></figure>
+    </div>
+    <div>
+      <div class="eyebrow">The ingredient edit</div>
+      <h2>Proven actives,<br><em>honest</em> percentages.</h2>
+      <p class="lead">We list what's inside, how much, and what it's for. No mystery blends, no drug claims — just cosmetic formulas you can read.</p>
+      <ul class="ing">
+        <li><b data-count="20" data-suffix="%">0</b><div><strong>Vitamin C</strong><span>Brightens the look of dull, uneven skin tone.</span></div></li>
+        <li><b data-count="10" data-suffix="%">0</b><div><strong>Niacinamide</strong><span>Helps refine the appearance of pores.</span></div></li>
+        <li><b data-count="2" data-suffix="%">0</b><div><strong>Hyaluronic acid</strong><span>Multi-weight hydration for a plumper feel.</span></div></li>
+      </ul>
+      <a class="btn btn-primary" href="/shop?category=Serums">Explore the serum bar</a>
+    </div>
+  </div>
+</section>
 
 <section class="section" style="background:var(--bg-2)">
   <div class="container trust">
@@ -89,14 +98,14 @@
 
 <section class="section">
   <div class="container">
-    <div class="section-head"><div><div class="eyebrow">Loved by customers</div><h2>Best sellers</h2></div><a href="/shop?sort=bestselling">See more →</a></div>
+    <div class="section-head"><div><div class="eyebrow">Loved by customers</div><h2>Best sellers</h2></div><a class="link-arrow" href="/shop?sort=bestselling">See more <span>→</span></a></div>
     <div class="products"><% bestsellers.forEach(function (p) { %><%- include('../partials/card', { p }) %><% }) %></div>
   </div>
 </section>
 
 <section class="section" style="padding-top:0">
   <div class="container">
-    <div class="section-head"><div><div class="eyebrow">Just landed</div><h2>New arrivals</h2></div><a href="/shop?sort=newest">See more →</a></div>
+    <div class="section-head"><div><div class="eyebrow">Just landed</div><h2>New arrivals</h2></div><a class="link-arrow" href="/shop?sort=newest">See more <span>→</span></a></div>
     <div class="products"><% newest.forEach(function (p) { %><%- include('../partials/card', { p }) %><% }) %></div>
   </div>
 </section>
@@ -104,19 +113,10 @@
 <section class="section" style="padding-top:0">
   <div class="container">
     <div class="newsletter">
-      <div><h2 style="margin:0 0 6px;color:#fff">Are you a beauty brand?</h2><p>Reach new customers on <%= site.name %>. Apply to sell — our team reviews every brand for quality and compliance.</p></div>
+      <div><h2 style="margin:0 0 6px;color:inherit">Are you a beauty brand?</h2><p>Reach new customers on <%= site.name %>. Apply to sell — our team reviews every brand for quality and compliance.</p></div>
       <div class="row" style="justify-content:flex-end"><a class="btn btn-gold" href="/account/sell">Apply to sell</a><a class="btn btn-outline" href="/seller-agreement">Seller agreement</a></div>
     </div>
   </div>
 </section>
-<script>
-  (function () {
-    var s = document.getElementById('slides'); if (!s) return;
-    function go(d) { var w = s.querySelector('.slide').offsetWidth + 16; var end = s.scrollLeft + s.clientWidth >= s.scrollWidth - 4;
-      s.scrollTo({ left: d > 0 && end ? 0 : s.scrollLeft + d * w }); }
-    document.querySelectorAll('[data-car]').forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.car); }); });
-    var t = setInterval(function () { go(1); }, 5000);
-    s.addEventListener('pointerenter', function () { clearInterval(t); });
-  })();
-</script>
+<script type="module" src="/js/hero3d.js"></script>
 <%- include('../partials/footer') %>
