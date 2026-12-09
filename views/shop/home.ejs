@@ -1,5 +1,6 @@
 <%- include('../partials/header') %>
 <section class="hero-carousel" aria-label="Promotions">
+  <div class="orbs" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
   <div class="container car-wrap">
     <button class="car-btn prev" type="button" aria-label="Previous slide" data-car="-1">‹</button>
     <div class="slides" id="slides">
@@ -34,6 +35,36 @@
       <% cats.forEach(function (c) { %>
         <a class="cat-tile" href="/shop?category=<%= encodeURIComponent(c.name) %>"><img src="<%= c.img %>" alt="" loading="lazy"><%= c.name %></a>
       <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:8px">
+  <div class="container">
+    <div class="showcase">
+      <div>
+        <div class="eyebrow">The EmpireOne Lab</div>
+        <h2>Science you<br>can see</h2>
+        <p>Every formula lists its full INCI ingredients, directions and warnings — so you know exactly what goes on your skin.</p>
+        <div class="stats"><div><b>45+</b><span>Formulas</span></div><div><b>100%</b><span>INCI listed</span></div><div><b><%= site.returnDays %>-day</b><span>Returns</span></div></div>
+        <div class="row"><a class="btn btn-light" href="/shop?category=Serums">Explore serums →</a></div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span>
+        <div class="rig">
+          <div class="ring"></div>
+          <div class="spin">
+            <% const letters = { 12: 'E', 13: 'M', 14: 'P', 15: 'I', 0: 'R', 1: 'E', 2: 'O', 3: 'N', 4: 'E' }; %>
+            <div class="disc bulbtop"></div>
+            <div class="cyl bulb"><% for (let n = 0; n < 16; n++) { %><i style="--n:<%= n %>"></i><% } %></div>
+            <div class="cyl collar"><% for (let n = 0; n < 16; n++) { %><i style="--n:<%= n %>"></i><% } %></div>
+            <div class="disc top"></div>
+            <div class="cyl body"><% for (let n = 0; n < 16; n++) { %><i style="--n:<%= n %>" class="<%= letters[n] ? 'lbl' : '' %>"><%= letters[n] || '' %></i><% } %></div>
+            <div class="disc bottom"></div>
+          </div>
+        </div>
+        <div class="floor"></div>
+      </div>
     </div>
   </div>
 </section>
