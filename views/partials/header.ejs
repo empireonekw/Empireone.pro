@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
-  <script type="application/ld+json"><%- JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: site.name, legalName: site.legalName, url: site.url, email: site.email, telephone: site.phone, address: site.address }) %></script>
+  <script type="application/ld+json"><%- JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: site.name, legalName: site.legalName, url: site.url, email: site.email, telephone: site.phone || undefined, address: Object.assign({ '@type': 'PostalAddress' }, site.postal) }) %></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

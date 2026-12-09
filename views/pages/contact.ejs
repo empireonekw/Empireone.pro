@@ -4,9 +4,11 @@
     <h2 style="margin-top:0">Customer care</h2>
     <p>We reply to every message within <strong>1 business day</strong>.</p>
     <p><strong>Email:</strong> <a href="mailto:<%= site.email %>"><%= site.email %></a><br>
-       <strong>Phone:</strong> <a href="tel:<%= site.phone.replace(/[^+\d]/g, '') %>"><%= site.phone %></a><br>
+       <% if (site.phone) { %><strong>Phone:</strong> <a href="tel:<%= site.phone.replace(/[^+\d]/g, '') %>"><%= site.phone %></a><br><% } %>
        <strong>Hours:</strong> <%= site.hours %></p>
-    <p><strong><%= site.legalName %></strong><br><%= site.address %></p>
+    <h3 style="margin-top:24px">Business &amp; mailing address</h3>
+    <address style="font-style:normal"><strong><%= site.legalName %></strong><br><% site.addressLines.forEach(function (l) { %><%= l %><br><% }) %></address>
+    <p class="small muted">Please don't mail returns without a return authorization — <a href="/return-policy">start a return</a> first.</p>
     <p class="small muted">For order questions, include your order number (starts with “EO-”). You can also track orders in <a href="/account">your account</a>.</p>
   </div>
   <div>

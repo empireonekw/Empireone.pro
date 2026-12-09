@@ -27,4 +27,7 @@
 <p>Our site is not directed to children under 13 and we do not knowingly collect their information.</p>
 <h2>Changes</h2>
 <p>We may update this policy; the “Last updated” date above will change accordingly.</p>
+<h2>Contact us</h2>
+<p>To exercise your privacy rights or ask a question about this policy, contact the data controller:</p>
+<address style="font-style:normal"><strong><%= site.legalName %></strong><br><% site.addressLines.forEach(function (l) { %><%= l %><br><% }) %><a href="mailto:<%= site.email %>"><%= site.email %></a></address>
 <%- include('../partials/page-bottom') %>

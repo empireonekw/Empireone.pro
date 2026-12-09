@@ -14,6 +14,9 @@
 <p>If your tracking hasn't updated in 5 business days, or your package arrives damaged, <a href="/contact">contact us</a> within 7 days of the expected delivery date. We will send a replacement or issue a full refund at no extra cost.</p>
 <h2>Address accuracy</h2>
 <p>Please double-check your shipping address at checkout. If you need to change it, contact us before your order ships.</p>
+<h2>Who ships your order</h2>
+<p>Orders on <%= site.domain %> are sold and fulfilled within the United States by <%= site.legalName %> (or by the approved seller named on the product page).</p>
+<address style="font-style:normal"><strong><%= site.legalName %></strong><br><% site.addressLines.forEach(function (l) { %><%= l %><br><% }) %><a href="mailto:<%= site.email %>"><%= site.email %></a></address>
 <h2>Hazmat & restrictions</h2>
 <p>Some aerosol or alcohol-based products may ship by ground only and may be restricted to certain addresses in accordance with DOT regulations.</p>
 <%- include('../partials/page-bottom') %>

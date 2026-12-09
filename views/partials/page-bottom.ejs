@@ -1,4 +1,4 @@
 <hr>
-<p class="small muted">Questions about this page? Contact <%= site.legalName %> at <a href="mailto:<%= site.email %>"><%= site.email %></a> or <%= site.phone %> (<%= site.hours %>). Mailing address: <%= site.address %>.</p>
+<p class="small muted">Questions about this page? Contact <%= site.legalName %> at <a href="mailto:<%= site.email %>"><%= site.email %></a> <% if (site.phone) { %>or <%= site.phone %> <% } %>(<%= site.hours %>). Mailing address: <%= site.address %>.</p>
 </article></div>
 <%- include('footer') %>

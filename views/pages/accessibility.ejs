@@ -8,5 +8,5 @@
   <li>Light and dark color themes with sufficient contrast, and respect for reduced-motion preferences.</li>
 </ul>
 <h2>Feedback</h2>
-<p>If you encounter any barrier, please email <a href="mailto:<%= site.email %>"><%= site.email %></a> or call <%= site.phone %>. We'll respond within 2 business days and help you complete your purchase by phone if needed.</p>
+<p>If you encounter any barrier, please email <a href="mailto:<%= site.email %>"><%= site.email %></a><% if (site.phone) { %> or call <%= site.phone %><% } %>. We'll respond within 2 business days and help you complete your purchase by phone if needed.</p>
 <%- include('../partials/page-bottom') %>

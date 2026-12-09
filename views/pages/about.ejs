@@ -12,7 +12,7 @@
   <tr><th>Legal name</th><td><%= site.legalName %></td></tr>
   <tr><th>Website</th><td><%= site.domain %></td></tr>
   <tr><th>Business address</th><td><%= site.address %></td></tr>
-  <tr><th>Customer service</th><td><%= site.phone %> · <%= site.email %></td></tr>
+  <tr><th>Customer service</th><td><% if (site.phone) { %><%= site.phone %> · <% } %><%= site.email %></td></tr>
   <tr><th>Hours</th><td><%= site.hours %></td></tr>
 </table>
 <p><a class="btn btn-primary" href="/shop">Shop the collection</a> <a class="btn btn-outline" href="/contact">Contact us</a></p>
