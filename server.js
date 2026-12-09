@@ -89,7 +89,10 @@ const isProd = process.env.NODE_ENV === 'production';
   });
 
   const port = Number(process.env.PORT) || 3000;
-  app.listen(port, () => console.log(`✓ ${site.name} running at ${site.url}  (port ${port})`));
+  const ready = () => console.log(`✓ ${site.name} running at ${site.url}  (port ${port})`);
+  // HOST=127.0.0.1 on the server (ecosystem.config.cjs): only nginx reaches the app, never the internet directly.
+  if (process.env.HOST) app.listen(port, process.env.HOST, ready);
+  else app.listen(port, ready);
 })().catch((err) => {
   console.error('✗ Failed to start:', err.message);
   process.exit(1);
