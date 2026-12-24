@@ -5,12 +5,16 @@
       <div>
         <a class="logo" href="/"><span class="crown" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7z"/></svg></span><span><%= site.name %></span></a>
         <p class="muted small" style="margin-top:12px"><%= site.tagline %>. Curated skincare and cosmetics from verified brands, shipped from the USA.</p>
-        <address class="small" style="font-style:normal;color:var(--text-2)">
-          <strong><%= site.legalName %></strong><br>
+        <address class="small" style="font-style:normal;color:var(--text-2);line-height:1.65">
+          <strong style="display:block;margin-bottom:4px"><%= site.legalName %></strong>
           <% site.addressLines.forEach(function (l) { %><%= l %><br><% }) %>
-          <% if (site.phone) { %><a href="tel:<%= site.phone.replace(/[^+\d]/g, '') %>"><%= site.phone %></a><% if (site.whatsapp) { %> · <a href="https://wa.me/<%= site.whatsapp.replace(/\D/g, '') %>" target="_blank" rel="noopener">WhatsApp</a><% } %><br><% } %>
-          <a href="mailto:<%= site.email %>"><%= site.email %></a><br>
-          <span class="muted"><%= site.hours %></span>
+          <div style="margin-top:12px;display:grid;gap:4px">
+            <% const row = 'display:flex;flex-wrap:wrap;column-gap:8px', label = 'flex:0 0 76px'; %>
+            <% if (site.phone) { %><div style="<%= row %>"><span class="muted" style="<%= label %>">Phone:</span><a href="tel:<%= site.phone.replace(/[^+\d]/g, '') %>"><%= site.phone %></a></div><% } %>
+            <% if (site.whatsapp) { %><div style="<%= row %>"><span class="muted" style="<%= label %>">WhatsApp:</span><a href="https://wa.me/<%= site.whatsapp.replace(/\D/g, '') %>" target="_blank" rel="noopener"><%= site.whatsapp %></a></div><% } %>
+            <div style="<%= row %>"><span class="muted" style="<%= label %>">Email:</span><a href="mailto:<%= site.email %>"><%= site.email %></a></div>
+            <div style="<%= row %>"><span class="muted" style="<%= label %>">Hours:</span><span><% site.hours.split(', ').forEach(function (h, i) { %><% if (i) { %><br><% } %><%= h %><% }) %></span></div>
+          </div>
         </address>
       </div>
       <div>
