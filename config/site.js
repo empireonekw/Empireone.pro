@@ -7,10 +7,10 @@ const site = {
   domain: env('SITE_DOMAIN', 'EmpireOne.pro'),
   url: env('BASE_URL', `http://localhost:${env('PORT', 3000)}`).replace(/\/$/, ''),
   tagline: 'Clinical-grade serums & clean cosmetics',
-  legalName: env('BUSINESS_LEGAL_NAME', 'LetRank LLC'),
+  legalName: env('BUSINESS_LEGAL_NAME', 'EMPIRE ONE INNOVATIONS LLC'),
   address: env('BUSINESS_ADDRESS', '8206 Louisiana Blvd NE, Ste A #11335, Albuquerque, NM 87113, United States'),
   phone: env('BUSINESS_PHONE', ''), // shown only when set
-  email: env('SUPPORT_EMAIL', 'admin@empireone.pro'),
+  email: env('SUPPORT_EMAIL', 'adminn@empireone.pro'),
   hours: env('SUPPORT_HOURS', 'Mon–Fri, 9:00 AM – 6:00 PM ET'),
   governingState: env('BUSINESS_STATE', 'New Mexico'),
   currency: 'usd',
