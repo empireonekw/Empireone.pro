@@ -5,6 +5,7 @@
     <p>We reply to every message within <strong>1 business day</strong>.</p>
     <p><strong>Email:</strong> <a href="mailto:<%= site.email %>"><%= site.email %></a><br>
        <% if (site.phone) { %><strong>Phone:</strong> <a href="tel:<%= site.phone.replace(/[^+\d]/g, '') %>"><%= site.phone %></a><br><% } %>
+       <% if (site.whatsapp) { %><strong>WhatsApp:</strong> <a href="https://wa.me/<%= site.whatsapp.replace(/\D/g, '') %>" target="_blank" rel="noopener"><%= site.whatsapp %></a><br><% } %>
        <strong>Hours:</strong> <%= site.hours %></p>
     <h3 style="margin-top:24px">Business &amp; mailing address</h3>
     <address style="font-style:normal"><strong><%= site.legalName %></strong><br><% site.addressLines.forEach(function (l) { %><%= l %><br><% }) %></address>

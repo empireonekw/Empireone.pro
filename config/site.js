@@ -9,7 +9,8 @@ const site = {
   tagline: 'Clinical-grade serums & clean cosmetics',
   legalName: env('BUSINESS_LEGAL_NAME', 'EMPIRE ONE INNOVATIONS LLC'),
   address: env('BUSINESS_ADDRESS', '8206 Louisiana Blvd NE, Ste A #11335, Albuquerque, NM 87113, United States'),
-  phone: env('BUSINESS_PHONE', ''), // shown only when set
+  phone: env('BUSINESS_PHONE', '+1 505 575 3870'),
+  whatsapp: env('BUSINESS_WHATSAPP', '+1 505 575 3870'),
   email: env('SUPPORT_EMAIL', 'adminn@empireone.pro'),
   hours: env('SUPPORT_HOURS', 'Mon–Fri, 9:00 AM – 6:00 PM ET'),
   governingState: env('BUSINESS_STATE', 'New Mexico'),

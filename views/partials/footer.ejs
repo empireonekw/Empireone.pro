@@ -8,7 +8,8 @@
         <address class="small" style="font-style:normal;color:var(--text-2)">
           <strong><%= site.legalName %></strong><br>
           <% site.addressLines.forEach(function (l) { %><%= l %><br><% }) %>
-          <% if (site.phone) { %><a href="tel:<%= site.phone.replace(/[^+\d]/g, '') %>"><%= site.phone %></a> · <% } %><a href="mailto:<%= site.email %>"><%= site.email %></a><br>
+          <% if (site.phone) { %><a href="tel:<%= site.phone.replace(/[^+\d]/g, '') %>"><%= site.phone %></a><% if (site.whatsapp) { %> · <a href="https://wa.me/<%= site.whatsapp.replace(/\D/g, '') %>" target="_blank" rel="noopener">WhatsApp</a><% } %><br><% } %>
+          <a href="mailto:<%= site.email %>"><%= site.email %></a><br>
           <span class="muted"><%= site.hours %></span>
         </address>
       </div>
